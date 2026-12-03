@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="面杀工具。为程昱的「设伏」记录牌名，移去时单独展示记录。">
+    <title>程昱 · 设伏 · sgs · 茆檐</title>
+    <link rel="stylesheet" href="../../assets/site.css?v=4">
+    <link rel="stylesheet" href="../../assets/skill-tools.css">
+    <link rel="stylesheet" href="shefu.css">
+    <script src="shefu.mjs" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="site">
+      <header class="masthead">
+        <a class="brand" href="../../">茆檐</a>
+        <nav aria-label="主导航">
+          <a href="../../">主页</a>
+          <a href="../../text/">将池-文字版</a>
+          <a href="../../cards/">将池-制图版</a>
+        </nav>
+      </header>
+      <main id="main" class="skill-tool shefu-page">
+        <a href="../../#tools">面杀工具</a>
+        <h1>程昱<span>设伏</span></h1>
+        <div class="record-controls">
+          <p id="record-count" class="record-count">已记录 <strong>0</strong> 张</p>
+          <div class="shefu-actions">
+            <button id="record" class="primary" type="button" aria-controls="private-panel" aria-expanded="false" disabled>记录牌名</button>
+            <button id="manage" type="button" aria-controls="private-panel" aria-expanded="false" disabled>查看并移去</button>
+          </div>
+          <p id="feedback" class="shefu-feedback" role="status">正在载入牌名…</p>
+        </div>
+        <section id="private-panel" aria-labelledby="private-title" hidden>
+          <div class="private-header">
+            <div>
+              <h2 id="private-title" tabindex="-1"></h2>
+              <p class="shefu-note">请先自己查看牌名。</p>
+            </div>
+            <button id="hide" type="button">隐藏牌名</button>
+          </div>
+          <div id="choices" class="name-grid"></div>
+        </section>
+        <dialog id="reveal" aria-labelledby="reveal-title" aria-describedby="reveal-hint">
+          <h2 id="reveal-title">已记录的牌名</h2>
+          <p id="revealed-name" class="revealed-name"></p>
+          <p id="reveal-hint" class="shefu-note">可以将此页面给其他玩家看，证明这是已记录的牌名。</p>
+          <form method="dialog" class="shefu-actions">
+            <button type="submit" value="cancel" autofocus>取消</button>
+            <button class="primary" type="submit" value="remove">确认移去</button>
+          </form>
+        </dialog>
+        <noscript><p>请启用 JavaScript 使用设伏。</p></noscript>
+      </main>
+      <footer class="footer"><a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
+    </div>
+  </body>
+</html>
