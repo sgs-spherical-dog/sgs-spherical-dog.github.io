@@ -45,6 +45,8 @@ function artFrame([atlas, column, row, rows], title, eager = false) {
 }
 
 function artTitle(record, label, images, index) {
+  const alternate = label === "备注图" && record.noteImageLabels?.[index];
+  if (alternate) return alternate;
   return record.name + label + (images.length > 1 ? " " + (index + 1) : "");
 }
 
@@ -84,7 +86,16 @@ function renderArt(cell, record, images, label) {
     button.setAttribute("aria-label", "放大" + title);
     button.append(artFrame(coords, title));
     button.addEventListener("click", () => openPreview(record, coords, title));
-    art.append(button);
+    if (label === "备注图" && record.noteImageLabels?.[index]) {
+      const item = document.createElement("div");
+      item.className = "labeled-art";
+      const prefix = document.createElement("span");
+      prefix.textContent = "异画：";
+      item.append(prefix, button);
+      art.append(item);
+    } else {
+      art.append(button);
+    }
   });
   cell.append(art);
 }
@@ -201,6 +212,7 @@ fetch(source, {cache: "no-cache"}).then(response => {
 }).then(data => {
   records = data.map(record => ({...record, search: fold([
     record.code, record.name, record.faction, plainText(record.skills ?? []), plainText(record.note),
+    ...(record.noteImageLabels ?? []),
   ].join(" "))}));
   for (const name of new Set(records.map(record => record.faction))) faction.add(new Option(name, name));
   for (const name of new Set(records.map(record => record.status))) status.add(new Option(name, name));

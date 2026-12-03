@@ -35,6 +35,7 @@ tbody th { min-width: 8rem; font-weight: 650; }
 td.code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: .9rem; }
 .art-cell { min-width: 9rem; }
 .art-grid { display: flex; flex-wrap: wrap; gap: .35rem; }
+.labeled-art { display: inline-flex; align-items: center; }
 .art-button { width: 4.15rem; display: block; cursor: zoom-in; padding: 0; border: 0; background: transparent; }
 .art-frame { display: block; position: relative; width: 100%; aspect-ratio: 480 / 674; overflow: hidden; border-radius: .28rem; background: var(--paper); }
 .art-frame img { display: block; position: absolute; max-width: none; }
