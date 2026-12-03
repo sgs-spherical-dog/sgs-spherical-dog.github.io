@@ -7,8 +7,8 @@
     <title>面杀开局技能速查 · sgs · 茆檐</title>
     <link rel="stylesheet" href="../../assets/site.css?v=6">
     <link rel="stylesheet" href="../../assets/skill-tools.css">
-    <link rel="stylesheet" href="quickstart.css?v=2">
-    <script src="quickstart.mjs?v=2" type="module"></script>
+    <link rel="stylesheet" href="quickstart.css?v=3">
+    <script src="quickstart.mjs?v=3" type="module"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -27,8 +27,13 @@
         <div class="table-controls">
           <label>本局人数 <select id="player-count"></select></label>
           <label>我的座位 <select id="my-seat"></select></label>
+          <div class="share-controls">
+            <button id="open-export" type="button" aria-haspopup="dialog" disabled>导出牌局码</button>
+            <button id="open-import" type="button" aria-haspopup="dialog" disabled>导入牌局码</button>
+          </div>
         </div>
         <p id="roster-status" role="status">正在读取将池…</p>
+        <p id="share-status" class="share-message" role="status"></p>
         <div class="table-scene">
           <div class="table-felt" aria-hidden="true">牌桌</div>
           <ol id="seats" aria-label="牌桌座位"></ol>
@@ -46,6 +51,32 @@
             <div class="dialog-actions">
               <p id="pending-name"></p>
               <button id="confirm-general" class="primary" type="submit" disabled>确认选择</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="export-dialog" aria-labelledby="export-title">
+          <div class="dialog-heading">
+            <h2 id="export-title">导出牌局码</h2>
+            <form method="dialog"><button type="submit">关闭</button></form>
+          </div>
+          <label for="export-code">牌局码</label>
+          <textarea id="export-code" class="share-code" rows="2" readonly></textarea>
+          <div class="dialog-actions">
+            <p id="copy-feedback" class="share-message" role="status"></p>
+            <button id="copy-code" class="primary" type="button">复制牌局码</button>
+          </div>
+        </dialog>
+        <dialog id="import-dialog" aria-labelledby="import-title">
+          <form id="import-form">
+            <div class="dialog-heading">
+              <h2 id="import-title">导入牌局码</h2>
+              <button id="cancel-import" type="button">关闭</button>
+            </div>
+            <label for="import-code">牌局码</label>
+            <textarea id="import-code" class="share-code" rows="2" placeholder="粘贴以 SGS1- 开头的牌局码" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus></textarea>
+            <div class="dialog-actions">
+              <p id="import-error" class="share-message" role="alert"></p>
+              <button class="primary" type="submit">导入</button>
             </div>
           </form>
         </dialog>

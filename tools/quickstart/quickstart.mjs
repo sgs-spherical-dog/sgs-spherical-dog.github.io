@@ -1,5 +1,6 @@
 import {artFrame, renderRichText} from "../../assets/roster-display.mjs";
 import {readSkills} from "../bolan/skill-pool.mjs?v=3";
+import {decodeShareCode, encodeShareCode} from "./share-code.mjs";
 
 const numbers = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 const playerCount = document.querySelector("#player-count");
@@ -12,6 +13,15 @@ const results = document.querySelector("#search-results");
 const confirm = document.querySelector("#confirm-general");
 const detail = document.querySelector("#general-detail");
 const toggleDead = document.querySelector("#toggle-dead");
+const exportButton = document.querySelector("#open-export");
+const importButton = document.querySelector("#open-import");
+const exportDialog = document.querySelector("#export-dialog");
+const importDialog = document.querySelector("#import-dialog");
+const exportCode = document.querySelector("#export-code");
+const importCode = document.querySelector("#import-code");
+const copyFeedback = document.querySelector("#copy-feedback");
+const importError = document.querySelector("#import-error");
+const shareStatus = document.querySelector("#share-status");
 
 const lineup = numbers.map(() => ({general: null, dead: false}));
 const generalKey = ({code, name}) => JSON.stringify([code, name]);
@@ -20,6 +30,8 @@ let roster = null;
 let targetSeat = 0;
 let detailIndex = 0;
 let candidate = null;
+let idsByGeneral;
+let generalsById;
 
 function portrait(general, eager = false) {
   if (general.art) return artFrame(general.art, `${general.name}武将卡图`, eager);
@@ -177,6 +189,44 @@ function focusSeat(index) {
   seats.querySelector(`[data-seat="${index + 1}"] button`)?.focus({preventScroll: true});
 }
 
+function prepareShareIds(entries) {
+  idsByGeneral = new Map(entries.map((pair, index) => [JSON.stringify(pair), index + 1]));
+  const generalsByKey = new Map(roster.map(general => [generalKey(general), general]));
+  generalsById = new Map(entries.map((pair, index) => [index + 1, generalsByKey.get(JSON.stringify(pair))]));
+  exportButton.disabled = false;
+  importButton.disabled = false;
+}
+
+function exportLineup() {
+  const ids = lineup.slice(0, Number(playerCount.value)).map(({general}) => {
+    return general ? idsByGeneral.get(generalKey(general)) : 0;
+  });
+  if (ids.includes(undefined)) {
+    shareStatus.textContent = "有武将尚未分配牌局码编号，暂时无法导出这个牌局。";
+    return;
+  }
+  shareStatus.textContent = "";
+  copyFeedback.textContent = "";
+  exportCode.value = encodeShareCode(ids);
+  exportDialog.showModal();
+  exportCode.focus();
+  exportCode.select();
+}
+
+function importLineup(ids) {
+  const missing = [];
+  lineup.forEach((player, index) => {
+    const id = ids[index];
+    player.general = generalsById.get(id) ?? null;
+    player.dead = false;
+    if (id && !player.general) missing.push(numbers[index]);
+  });
+  playerCount.value = String(ids.length);
+  updateSeatOptions();
+  const unavailable = missing.length ? `${missing.join("、")}号位的武将当前不可选，已留空。` : "";
+  shareStatus.textContent = `已导入 ${ids.length} 人牌局。${unavailable}`;
+}
+
 playerCount.addEventListener("change", updateSeatOptions);
 mySeat.addEventListener("change", renderSeats);
 search.addEventListener("input", renderResults);
@@ -202,6 +252,37 @@ toggleDead.addEventListener("click", () => {
   renderDetailStatus();
 });
 
+exportButton.addEventListener("click", exportLineup);
+document.querySelector("#copy-code").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(exportCode.value);
+    copyFeedback.textContent = "已复制牌局码。";
+  } catch {
+    exportCode.focus();
+    exportCode.select();
+    copyFeedback.textContent = "已选中牌局码，可以手动复制。";
+  }
+});
+importButton.addEventListener("click", () => {
+  importCode.value = "";
+  importError.textContent = "";
+  importDialog.showModal();
+  importCode.focus();
+});
+document.querySelector("#cancel-import").addEventListener("click", () => importDialog.close());
+document.querySelector("#import-form").addEventListener("submit", event => {
+  event.preventDefault();
+  let ids;
+  try {
+    ids = decodeShareCode(importCode.value);
+  } catch {
+    importError.textContent = "牌局码有误，请检查是否完整并保留大小写。";
+    return;
+  }
+  importLineup(ids);
+  importDialog.close();
+});
+
 for (let n = 2; n <= numbers.length; n++) playerCount.add(new Option(String(n), n));
 playerCount.value = "8";
 updateSeatOptions();
@@ -212,6 +293,7 @@ async function loadRoster(path) {
   return response.json();
 }
 
+const shareIds = loadRoster("share-ids.json").catch(() => null);
 try {
   const [textRoster, cardRoster] = await Promise.all([
     loadRoster("../../text/roster.json"),
@@ -226,6 +308,9 @@ try {
   }));
   status.hidden = true;
   renderSeats();
+  const entries = await shareIds;
+  if (Array.isArray(entries) && entries.length) prepareShareIds(entries);
+  else shareStatus.textContent = "牌局码数据加载失败。";
 } catch {
   status.textContent = "将池加载失败，请刷新页面重试。";
 }
