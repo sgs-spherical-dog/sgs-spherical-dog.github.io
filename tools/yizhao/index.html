@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="面杀工具。为神张角的「异兆」记录黄的点数。">
+    <title>神张角 · 异兆 · sgs · 茆檐</title>
+    <link rel="stylesheet" href="../../assets/site.css?v=4">
+    <link rel="stylesheet" href="yizhao.css">
+    <script src="yizhao.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="site">
+      <header class="masthead">
+        <a class="brand" href="../../">茆檐</a>
+        <nav aria-label="主导航">
+          <a href="../../">主页</a>
+          <a href="../../text/">将池-文字版</a>
+          <a href="../../cards/">将池-制图版</a>
+        </nav>
+      </header>
+      <main id="main" class="yizhao-page">
+        <a href="../../#tools">面杀工具</a>
+        <h1>神张角<span>异兆</span></h1>
+        <div class="tracker">
+          <div class="counter">
+            <label for="huang">黄</label>
+            <output id="huang" aria-live="polite" aria-atomic="true">0</output>
+          </div>
+          <fieldset id="ranks">
+            <legend>牌面点数</legend>
+            <div class="rank-grid">
+              <button type="button" data-points="1">A</button>
+              <button type="button" data-points="2">2</button>
+              <button type="button" data-points="3">3</button>
+              <button type="button" data-points="4">4</button>
+              <button type="button" data-points="5">5</button>
+              <button type="button" data-points="6">6</button>
+              <button type="button" data-points="7">7</button>
+              <button type="button" data-points="8">8</button>
+              <button type="button" data-points="9">9</button>
+              <button type="button" data-points="10">10</button>
+              <button type="button" data-points="11">J</button>
+              <button type="button" data-points="12">Q</button>
+              <button type="button" data-points="13">K</button>
+            </div>
+          </fieldset>
+          <div class="counter-actions">
+            <button id="undo" type="button" disabled>撤回</button>
+            <button id="reset" type="button" disabled>重置为0</button>
+          </div>
+        </div>
+        <noscript><p>请启用 JavaScript 使用点数记录。</p></noscript>
+      </main>
+      <footer class="footer"><a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
+    </div>
+  </body>
+</html>

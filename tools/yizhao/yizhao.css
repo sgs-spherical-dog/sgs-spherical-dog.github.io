@@ -1,0 +1,57 @@
+.yizhao-page { padding-block: clamp(2rem, 6vw, 4rem); }
+.yizhao-page h1 {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: .6rem 0 1.25rem;
+  color: var(--accent);
+  font-size: clamp(2.35rem, 6vw, 3.5rem);
+  line-height: 1.15;
+}
+.yizhao-page h1 span { color: var(--muted); font-size: 1.1rem; font-weight: 620; }
+.tracker { max-width: 46rem; }
+.counter {
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  padding: 1rem;
+  border: 1px solid #d3ba7c;
+  border-radius: .5rem;
+  background: #f8eac3;
+  color: #5a400d;
+}
+.counter label { font-size: 1.1rem; font-weight: 700; }
+.counter output {
+  max-width: 100%;
+  font-size: clamp(3.2rem, 9vw, 5.15rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+  font-weight: 730;
+  overflow-wrap: anywhere;
+}
+.tracker fieldset { min-width: 0; margin: 1.1rem 0 0; border: 0; padding: 0; }
+.tracker legend { margin-bottom: .45rem; color: var(--muted); }
+.rank-grid { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: .38rem; }
+.tracker button {
+  min-height: 2.8rem;
+  padding: .4rem .15rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.tracker button:not(:disabled):hover { background: var(--panel); }
+.tracker button:not(:disabled):active { background: #c8dfcc; }
+.tracker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tracker button:disabled { opacity: .5; cursor: default; }
+.counter-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.15rem; }
+.counter-actions button { padding-inline: .8rem; }
+@media (max-width: 45rem) {
+  .rank-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+@media (max-width: 25rem) {
+  .rank-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
