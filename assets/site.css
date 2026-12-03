@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f8f4;
+  --ink: #1b2621;
+  --muted: #4b5d52;
+  --line: #c8d2c9;
+  --accent: #205a40;
+  --panel: #dfece2;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .28em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.site {
+  width: min(66rem, calc(100% - 2 * clamp(1.25rem, 5vw, 3rem)));
+  min-height: 100svh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .7rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: 1.1rem;
+}
+
+.brand, .masthead nav a { text-decoration: none; }
+.brand { color: var(--ink); font-weight: 720; }
+.masthead nav { display: flex; gap: 1.4rem; }
+.masthead nav a[aria-current="page"], .masthead a:hover { text-decoration: underline; }
+
+main { flex: 1; padding-block: clamp(3rem, 11vw, 8rem); }
+
+.page-title {
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  font-weight: 720;
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  margin: 0 0 clamp(2.5rem, 7vw, 5.4rem);
+}
+
+.section-title { color: var(--accent); }
+.directory { display: grid; gap: 1.1rem; border-top: 1px solid var(--line); padding-top: 1.15rem; }
+.directory h2 { margin: 0; font-size: 1.05rem; }
+
+.section-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  padding: 1rem clamp(1rem, 5vw, 2rem);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.section-link:hover { border-color: var(--accent); }
+.section-link:hover .section-name { text-decoration: underline; }
+.section-name { color: var(--accent); font-size: 2rem; font-weight: 720; }
+.section-description, .section-note { color: var(--muted); }
+.section-note { margin: 0; max-width: 36rem; }
+.footer { border-top: 1px solid var(--line); padding-block: 1.1rem 1.8rem; }
+
+.skip {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  padding: .4rem .8rem;
+  background: var(--paper);
+  transform: translateY(-160%);
+}
+
+.skip:focus { transform: translateY(0); }
