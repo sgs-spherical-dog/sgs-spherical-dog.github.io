@@ -29,14 +29,21 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: .7rem 1.5rem;
+  gap: .7rem clamp(.5rem, 2vw, 1.5rem);
   border-bottom: 1px solid var(--line);
   padding-block: 1.1rem;
 }
 
 .brand, .masthead nav a { text-decoration: none; }
 .brand { color: var(--ink); font-weight: 720; }
-.masthead nav { display: flex; gap: 1.4rem; }
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem clamp(.65rem, 3vw, 1.4rem);
+  margin-inline-start: auto;
+}
+.masthead nav a { white-space: nowrap; }
 .masthead nav a[aria-current="page"], .masthead a:hover { text-decoration: underline; }
 
 main { flex: 1; padding-block: clamp(3rem, 11vw, 8rem); }
