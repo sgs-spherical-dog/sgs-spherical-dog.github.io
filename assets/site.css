@@ -40,6 +40,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .masthead nav a[aria-current="page"], .masthead a:hover { text-decoration: underline; }
 
 main { flex: 1; padding-block: clamp(3rem, 11vw, 8rem); }
+.home { padding-block: clamp(2rem, 6vw, 4rem); }
 
 .page-title {
   font-size: clamp(2.8rem, 9vw, 6.5rem);
@@ -51,7 +52,8 @@ main { flex: 1; padding-block: clamp(3rem, 11vw, 8rem); }
 
 .section-title { color: var(--accent); }
 .directory { display: grid; gap: 1.1rem; border-top: 1px solid var(--line); padding-top: 1.15rem; }
-.directory h2 { margin: 0; font-size: 1.05rem; }
+.directory :is(h1, h2) { margin: 0; font-size: 1.05rem; }
+.home .directory + .directory { margin-top: 2rem; }
 
 .section-link {
   display: flex;

@@ -1,6 +1,6 @@
 # sgs-spherical-dog.github.io
 
-[sgs 网站](https://sgs-spherical-dog.github.io/) 收录个人将池汇总和笔记。
+[sgs 网站](https://sgs-spherical-dog.github.io/) 收录个人将池汇总，首页设有「规则详解」栏目。
 
 - `index.html` 是站点首页。
 - `text/` 保存文字版页面和武将技能数据，来源为本地文字版工作簿。
