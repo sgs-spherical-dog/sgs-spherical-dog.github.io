@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="记录场上武将以速查技能">
+    <title>面杀开局技能速查 · sgs · 茆檐</title>
+    <link rel="stylesheet" href="../../assets/site.css?v=6">
+    <link rel="stylesheet" href="../../assets/skill-tools.css">
+    <link rel="stylesheet" href="quickstart.css">
+    <script src="quickstart.mjs" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="site">
+      <header class="masthead">
+        <a class="brand" href="../../">茆檐</a>
+        <nav aria-label="主导航">
+          <a href="../../">主页</a>
+          <a href="../../text/">将池-文字版</a>
+          <a href="../../cards/">将池-制图版</a>
+        </nav>
+      </header>
+      <main id="main" class="skill-tool quickstart-page">
+        <a href="../../#tools">面杀工具</a>
+        <h1>面杀开局技能速查</h1>
+        <div class="table-controls">
+          <label>本局人数 <select id="player-count"></select></label>
+          <label>我的座位 <select id="my-seat"></select></label>
+        </div>
+        <p id="roster-status" role="status">正在读取将池…</p>
+        <div class="table-scene">
+          <div class="table-felt" aria-hidden="true">牌桌</div>
+          <ol id="seats" aria-label="牌桌座位"></ol>
+        </div>
+        <dialog id="picker" aria-labelledby="picker-title">
+          <form id="picker-form">
+            <div class="dialog-heading">
+              <h2 id="picker-title"></h2>
+              <button id="cancel-picker" type="button">关闭</button>
+            </div>
+            <label class="search-label" for="general-search">搜索武将</label>
+            <input id="general-search" type="search" placeholder="名称或编号" autocomplete="off" autofocus>
+            <p id="result-count" role="status"></p>
+            <ul id="search-results"></ul>
+            <div class="dialog-actions">
+              <p id="pending-name"></p>
+              <button id="confirm-general" class="primary" type="submit" disabled>确认选择</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="general-detail" aria-labelledby="general-title">
+          <div class="dialog-heading">
+            <div>
+              <p id="detail-seat"></p>
+              <h2 id="general-title"></h2>
+            </div>
+            <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+          </div>
+          <div class="dialog-actions detail-actions">
+            <button id="change-general" type="button">更改武将</button>
+            <button id="toggle-dead" type="button"></button>
+          </div>
+          <div class="detail-body">
+            <div id="general-image"></div>
+            <div class="detail-copy">
+              <h3>技能</h3>
+              <div id="general-skills" class="rich-text"></div>
+              <section id="notes-section" aria-labelledby="notes-title" hidden>
+                <h3 id="notes-title">备注</h3>
+                <div id="general-notes" class="rich-text"></div>
+              </section>
+            </div>
+          </div>
+        </dialog>
+        <noscript><p>请启用 JavaScript 使用开局技能速查。</p></noscript>
+      </main>
+      <footer class="footer"><a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
+    </div>
+  </body>
+</html>
