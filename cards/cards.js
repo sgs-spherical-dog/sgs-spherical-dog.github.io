@@ -6,6 +6,7 @@ const isTextEdition = edition === "文字版";
 const search = document.querySelector("#search");
 const faction = document.querySelector("#faction");
 const status = document.querySelector("#status");
+const filterMenus = [faction, status];
 const summary = document.querySelector("#summary");
 const table = document.querySelector("#table-wrapper");
 const body = document.querySelector("#cards");
@@ -158,10 +159,32 @@ function renderRow(record) {
   return row;
 }
 
+function setFilterChoices(menu, values) {
+  const choices = menu.querySelector("[data-choices]");
+  for (const value of values) {
+    const option = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = value;
+    option.append(checkbox, value);
+    choices.append(option);
+  }
+}
+
+function selectedValues(menu) {
+  const values = Array.from(menu.querySelectorAll("input:checked"), input => input.value);
+  const label = menu.querySelector("summary span");
+  label.textContent = values.length > 1 ? `已选 ${values.length} 项` : values[0] ?? menu.dataset.default;
+  menu.querySelector(".clear-filter").disabled = values.length === 0;
+  return new Set(values);
+}
+
 function render() {
   const query = fold(search.value.trim());
-  filteredRecords = records.filter(record => (!faction.value || faction.value === record.faction) &&
-    (!status.value || status.value === record.status) && record.search.includes(query));
+  const factions = selectedValues(faction);
+  const statuses = selectedValues(status);
+  filteredRecords = records.filter(record => (!factions.size || factions.has(record.faction)) &&
+    (!statuses.size || statuses.has(record.status)) && record.search.includes(query));
   const pageCount = Math.ceil(filteredRecords.length / pageSize);
   page = Math.min(page, Math.max(0, pageCount - 1));
   body.replaceChildren(...filteredRecords.slice(page * pageSize, (page + 1) * pageSize).map(renderRow));
@@ -179,8 +202,27 @@ function reset() {
 }
 
 search.addEventListener("input", reset);
-faction.addEventListener("change", reset);
-status.addEventListener("change", reset);
+for (const menu of filterMenus) {
+  menu.addEventListener("change", reset);
+  menu.querySelector(".clear-filter").addEventListener("click", () => {
+    for (const input of menu.querySelectorAll("input:checked")) input.checked = false;
+    reset();
+    menu.querySelector("summary").focus();
+  });
+}
+document.addEventListener("click", event => {
+  for (const menu of filterMenus) {
+    if (!menu.contains(event.target)) menu.open = false;
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || dialog?.open) return;
+  const open = filterMenus.find(menu => menu.open);
+  if (open) {
+    open.open = false;
+    open.querySelector("summary").focus();
+  }
+});
 document.querySelector("#filters").addEventListener("submit", event => {
   event.preventDefault();
   reset();
@@ -214,7 +256,7 @@ fetch(source, {cache: "no-cache"}).then(response => {
     record.code, record.name, record.faction, plainText(record.skills ?? []), plainText(record.note),
     ...(record.noteImageLabels ?? []),
   ].join(" "))}));
-  for (const name of new Set(records.map(record => record.faction))) faction.add(new Option(name, name));
-  for (const name of new Set(records.map(record => record.status))) status.add(new Option(name, name));
+  setFilterChoices(faction, new Set(records.map(record => record.faction)));
+  setFilterChoices(status, new Set(records.map(record => record.status)));
   render();
 }).catch(() => { summary.textContent = edition + "加载失败，请刷新页面重试。"; });

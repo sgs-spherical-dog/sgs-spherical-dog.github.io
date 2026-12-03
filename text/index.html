@@ -6,8 +6,8 @@
     <meta name="description" content="个人将池汇总文字版，查阅武将技能、将池状态和备注。">
     <title>个人将池汇总文字版 · sgs · 茆檐</title>
     <link rel="stylesheet" href="../assets/site.css?v=3">
-    <link rel="stylesheet" href="../cards/cards.css?v=5">
-    <script src="../cards/cards.js?v=5" defer></script>
+    <link rel="stylesheet" href="../cards/cards.css?v=6">
+    <script src="../cards/cards.js?v=6" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -27,12 +27,26 @@
           <label>搜索
             <input id="search" type="search" placeholder="编号、名称、技能或备注">
           </label>
-          <label>势力
-            <select id="faction"><option value="">全部势力</option></select>
-          </label>
-          <label>状态
-            <select id="status"><option value="">全部状态</option></select>
-          </label>
+          <div class="filter-field">
+            <span id="faction-label">势力</span>
+            <details id="faction" class="filter-menu" data-default="全部势力">
+              <summary aria-labelledby="faction-label faction-value"><span id="faction-value">全部势力</span></summary>
+              <div class="filter-options" role="group" aria-labelledby="faction-label">
+                <div data-choices></div>
+                <button type="button" class="clear-filter" disabled>清除选择</button>
+              </div>
+            </details>
+          </div>
+          <div class="filter-field">
+            <span id="status-label">状态</span>
+            <details id="status" class="filter-menu" data-default="全部状态">
+              <summary aria-labelledby="status-label status-value"><span id="status-value">全部状态</span></summary>
+              <div class="filter-options" role="group" aria-labelledby="status-label">
+                <div data-choices></div>
+                <button type="button" class="clear-filter" disabled>清除选择</button>
+              </div>
+            </details>
+          </div>
         </form>
         <p id="summary" class="result-count" role="status" tabindex="-1">正在加载文字版…</p>
         <div id="table-wrapper" class="table-wrapper" hidden>
