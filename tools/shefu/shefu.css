@@ -38,6 +38,7 @@
   color: var(--ink);
 }
 #reveal::backdrop { background: var(--paper); }
+#reveal-hint { font-size: .8125rem; }
 #reveal .shefu-actions { justify-content: center; margin-top: 1.35rem; }
 .revealed-name {
   margin: .65rem 0;
