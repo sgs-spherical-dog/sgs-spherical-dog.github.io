@@ -1,9 +1,10 @@
 # sgs-spherical-dog.github.io
 
-[sgs 网站](https://sgs-spherical-dog.github.io/) 收录将池制图版和笔记。
+[sgs 网站](https://sgs-spherical-dog.github.io/) 收录个人将池汇总和笔记。
 
 - `index.html` 是站点首页。
-- `cards/` 保存制图版页面、数据和卡图资源。
+- `text/` 保存文字版页面和武将技能数据，来源为本地文字版工作簿。
+- `cards/` 保存制图版页面、数据和 WebP 图集，来源为本地制图版工作簿。两版共用 `cards.js` 和 `cards.css`。
 - `assets/site.css` 保存共享样式。
 
 GitHub Pages 从 `main` 的根目录发布。

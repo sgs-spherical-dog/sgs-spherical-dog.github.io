@@ -48,6 +48,20 @@ td.code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: .9rem
   font-size: .88rem;
 }
 .note { min-width: 9.25rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .93rem; }
+.kai { font-family: "Kaiti SC", "STKaiti", "KaiTi", serif; }
+.text-edition table { min-width: 0; }
+.text-edition tbody :is(th, td) { vertical-align: top; }
+.text-edition tbody th { min-width: 6.75rem; }
+.text-edition .code { white-space: nowrap; }
+.text-edition .faction { white-space: nowrap; }
+.text-edition .skills, .text-edition .note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.text-edition .skills { width: 48%; }
+.text-edition .note { width: 22%; }
 .pagination { display: flex; align-items: center; gap: .7rem; justify-content: flex-end; margin-top: 1rem; }
 .pagination button:not(:disabled), dialog button { cursor: pointer; }
 .pagination button:disabled { opacity: .5; }
@@ -57,6 +71,33 @@ dialog::backdrop { background: #101b15be; }
 .preview-header { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .6rem; }
 .preview-header h2 { font-size: 1.08rem; margin: 0; }
 #preview-image { width: min(100%, 30rem, calc(62svh * 480 / 674)); margin-inline: auto; }
+@media (max-width: 52rem) {
+  .text-edition thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .text-edition :is(table, tbody) { display: block; }
+  .text-edition tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding: .8rem;
+  }
+  .text-edition tbody tr:first-child { border-top: 0; }
+  .text-edition tbody tr > * { border: 0; padding: 0; }
+  .text-edition tbody th, .text-edition .skills, .text-edition .note { grid-column: 1 / -1; }
+  .text-edition tbody th { grid-row: 1; margin-bottom: .2rem; font-size: 1.12rem; }
+  .text-edition .code { margin-right: .65rem; }
+  .text-edition .state-cell { grid-column: 3; grid-row: 2; }
+  .text-edition .skills, .text-edition .note { width: auto; min-width: 0; margin-top: .6rem; }
+  .text-edition .note:not(:empty) { border-top: 1px solid var(--line); padding-top: .6rem; }
+  .text-edition .note:not(:empty)::before { content: "备注"; display: block; color: var(--muted); font-size: .875rem; }
+  .text-edition .note:empty { margin-top: 0; }
+}
 @media (max-width: 40rem) {
   .filters { grid-template-columns: 1fr 1fr; }
   .filters label:first-child { grid-column: 1 / -1; }

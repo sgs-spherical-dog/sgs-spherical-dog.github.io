@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="个人将池汇总文字版，查阅武将技能、将池状态和备注。">
+    <title>个人将池汇总文字版 · sgs · Spherical-Dog</title>
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../cards/cards.css?v=2">
+    <script src="../cards/cards.js?v=2" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="site">
+      <header class="masthead">
+        <a class="brand" href="../">Spherical-Dog</a>
+        <nav aria-label="主导航">
+          <a href="../">sgs</a>
+          <a href="./" aria-current="page">文字版</a>
+          <a href="../cards/">制图版</a>
+        </nav>
+      </header>
+      <main id="main" class="cards-page text-edition" data-edition="文字版" data-source="roster.json">
+        <h1 class="page-title section-title">个人将池汇总<span>文字版</span></h1>
+        <form id="filters" class="filters" role="search">
+          <label>搜索
+            <input id="search" type="search" placeholder="编号、姓名、技能或备注">
+          </label>
+          <label>势力
+            <select id="faction"><option value="">全部势力</option></select>
+          </label>
+          <label>状态
+            <select id="status"><option value="">全部状态</option></select>
+          </label>
+        </form>
+        <p id="summary" class="result-count" role="status" tabindex="-1">正在加载文字版…</p>
+        <div id="table-wrapper" class="table-wrapper" hidden>
+          <table role="table" aria-label="将池文字版">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">武将编号</th>
+                <th scope="col" role="columnheader">势力</th>
+                <th scope="col" role="columnheader">姓名</th>
+                <th scope="col" role="columnheader">技能</th>
+                <th scope="col" role="columnheader">状态</th>
+                <th scope="col" role="columnheader">备注</th>
+              </tr>
+            </thead>
+            <tbody id="cards" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <nav id="pagination" class="pagination" aria-label="表格分页" hidden>
+          <button id="previous" type="button">上一页</button>
+          <span id="page-number"></span>
+          <button id="next" type="button">下一页</button>
+        </nav>
+        <noscript><p>请启用 JavaScript 以浏览文字版。</p></noscript>
+      </main>
+      <footer class="footer"><a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
+    </div>
+  </body>
+</html>

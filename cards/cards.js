@@ -1,5 +1,8 @@
 "use strict";
 
+const collection = document.querySelector(".cards-page");
+const {edition, source} = collection.dataset;
+const isTextEdition = edition === "文字版";
 const search = document.querySelector("#search");
 const faction = document.querySelector("#faction");
 const status = document.querySelector("#status");
@@ -11,8 +14,9 @@ const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const pageNumber = document.querySelector("#page-number");
 const dialog = document.querySelector("#preview");
-const pageSize = 24;
+const pageSize = isTextEdition ? 12 : 24;
 const fold = value => value.normalize("NFKC").toLowerCase();
+const plainText = parts => parts.map(part => part.text).join("");
 
 let records = [];
 let page = 0;
@@ -33,18 +37,8 @@ function artFrame([atlas, column, row, rows], title, eager = false) {
   return frame;
 }
 
-function renderRow(record) {
-  const row = document.createElement("tr");
-  const id = row.insertCell();
-  id.className = "code";
-  id.textContent = record.code;
-  row.insertCell().textContent = record.faction;
-  const name = document.createElement("th");
-  name.scope = "row";
-  name.textContent = record.name;
-  row.append(name);
-  const artCell = row.insertCell();
-  artCell.className = "art-cell";
+function renderArt(cell, record) {
+  cell.className = "art-cell";
   const art = document.createElement("div");
   art.className = "art-grid";
   record.images.forEach((coords, index) => {
@@ -61,7 +55,42 @@ function renderRow(record) {
     });
     art.append(button);
   });
-  artCell.append(art);
+  cell.append(art);
+}
+
+function renderRichText(cell, parts) {
+  for (const part of parts) {
+    const span = document.createElement(part.bold ? "strong" : "span");
+    span.textContent = part.text;
+    if (part.italic) span.style.fontStyle = "italic";
+    if (part.underline) span.style.textDecoration = "underline";
+    if (part.color) span.style.color = part.color;
+    if (part.kai) span.className = "kai";
+    cell.append(span);
+  }
+}
+
+function renderRow(record) {
+  const row = document.createElement("tr");
+  const id = row.insertCell();
+  id.className = "code";
+  id.textContent = record.code;
+  const side = row.insertCell();
+  side.className = "faction";
+  side.textContent = record.faction;
+  const name = document.createElement("th");
+  name.scope = "row";
+  name.textContent = record.name;
+  row.append(name);
+
+  const mainCell = row.insertCell();
+  if (isTextEdition) {
+    mainCell.className = "skills";
+    renderRichText(mainCell, record.skills);
+  } else {
+    renderArt(mainCell, record);
+  }
+
   const state = document.createElement("span");
   state.className = "state";
   state.textContent = record.status;
@@ -69,17 +98,18 @@ function renderRow(record) {
     state.style.setProperty("--state-color", "#" + record.color);
     row.style.setProperty("--row-color", "#" + record.color);
   }
-  row.insertCell().append(state);
+  const stateCell = row.insertCell();
+  stateCell.className = "state-cell";
+  stateCell.append(state);
   const note = row.insertCell();
   note.className = "note";
-  for (const part of record.note) {
-    const span = document.createElement("span");
-    span.textContent = part.text;
-    if (part.bold) span.style.fontWeight = "bold";
-    if (part.italic) span.style.fontStyle = "italic";
-    if (part.underline) span.style.textDecoration = "underline";
-    if (part.color) span.style.color = part.color;
-    note.append(span);
+  renderRichText(note, record.note);
+  if (isTextEdition) {
+    // Preserve table semantics when narrow layouts display rows as grids.
+    row.setAttribute("role", "row");
+    for (const cell of row.cells) {
+      cell.setAttribute("role", cell === name ? "rowheader" : "cell");
+    }
   }
   return row;
 }
@@ -111,17 +141,23 @@ document.querySelector("#filters").addEventListener("submit", event => {
   event.preventDefault();
   reset();
 });
-previous.addEventListener("click", () => { page -= 1; render(); });
-next.addEventListener("click", () => { page += 1; render(); });
+function turnPage(delta) {
+  page += delta;
+  render();
+  if (isTextEdition) summary.focus();
+}
 
-fetch("cards.json").then(response => {
-  if (!response.ok) throw new Error("Unable to load cards");
+previous.addEventListener("click", () => turnPage(-1));
+next.addEventListener("click", () => turnPage(1));
+
+fetch(source, {cache: "no-cache"}).then(response => {
+  if (!response.ok) throw new Error("Unable to load roster");
   return response.json();
 }).then(data => {
   records = data.map(record => ({...record, search: fold([
-    record.code, record.name, record.faction, ...record.note.map(part => part.text),
+    record.code, record.name, record.faction, plainText(record.skills ?? []), plainText(record.note),
   ].join(" "))}));
   for (const name of new Set(records.map(record => record.faction))) faction.add(new Option(name, name));
   for (const name of new Set(records.map(record => record.status))) status.add(new Option(name, name));
   render();
-}).catch(() => { summary.textContent = "制图版加载失败，请刷新页面重试。"; });
+}).catch(() => { summary.textContent = edition + "加载失败，请刷新页面重试。"; });
