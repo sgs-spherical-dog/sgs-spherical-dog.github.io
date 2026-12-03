@@ -27,6 +27,16 @@
 .bolan-page button:disabled { cursor: default; opacity: .5; }
 .bolan-page .primary { padding-inline: 1.15rem; background: var(--accent); color: white; }
 .bolan-page .primary:not(:disabled):hover { background: #174632; }
+.skill-library { margin-top: .9rem; }
+.skill-library summary {
+  width: fit-content;
+  padding-block: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+  text-underline-offset: .25em;
+}
+.skill-library summary:hover { text-decoration: underline; }
+.skill-library .skill-grid { margin-top: .65rem; }
 .bolan-page section { margin-top: 1.5rem; }
 .bolan-page h2 { margin: 0 0 .65rem; font-size: 1.15rem; }
 .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
@@ -39,7 +49,7 @@
   border-radius: .5rem;
   background: #fff;
 }
-.skill h3 { margin: 0; color: var(--accent); font-size: 1.25rem; }
+.skill :is(h2, h3) { margin: 0; color: var(--accent); font-size: 1.25rem; }
 .skill p { margin: 0; }
 .skill-source { color: var(--muted); font-size: .9rem; }
 .skill-description { white-space: pre-wrap; overflow-wrap: anywhere; }

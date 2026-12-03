@@ -29,9 +29,10 @@ function readSkills(parts) {
 export function collectSkills(roster) {
   const pool = new Map();
   for (const character of roster) {
+    if (character.status === "不在将池") continue;
     for (const {name, description} of readSkills(character.skills)) {
       const text = description.trim();
-      if (!text.includes("出牌阶段限一次")) continue;
+      if (name === "博览" || !text.startsWith("出牌阶段限一次")) continue;
       const key = JSON.stringify([name, text]);
       if (!pool.has(key)) pool.set(key, {name, description: text, sources: []});
       const {sources} = pool.get(key);

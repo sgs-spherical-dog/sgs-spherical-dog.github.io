@@ -6,8 +6,8 @@
     <meta name="description" content="面杀工具。为钟琰的「博览」随机抽取三个技能，选用其中一个。">
     <title>钟琰 · 博览 · sgs · 茆檐</title>
     <link rel="stylesheet" href="../../assets/site.css?v=4">
-    <link rel="stylesheet" href="bolan.css">
-    <script src="bolan.mjs" type="module"></script>
+    <link rel="stylesheet" href="bolan.css?v=2">
+    <script src="bolan.mjs?v=2" type="module"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -24,9 +24,13 @@
         <a href="../../#tools">面杀工具</a>
         <h1>钟琰<span>博览</span></h1>
         <div class="draw-controls">
-          <button id="draw" class="primary" type="button" disabled>博览</button>
+          <button id="draw" class="primary" type="button" disabled>点击抽取技能</button>
           <p id="pool-status" role="status">正在载入技能池…</p>
         </div>
+        <details id="library" class="skill-library" hidden>
+          <summary>查看技能池</summary>
+          <div id="library-skills" class="skill-grid"></div>
+        </details>
         <section id="candidates" aria-labelledby="pick-title" hidden>
           <h2 id="pick-title" tabindex="-1">选择一个技能</h2>
           <div id="options" class="skill-grid"></div>
