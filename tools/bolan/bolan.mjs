@@ -1,4 +1,5 @@
 import {collectSkills, drawSkills} from "./skill-pool.mjs?v=2";
+import {skillCard} from "../../assets/skill-card.mjs";
 
 const draw = document.querySelector("#draw");
 const status = document.querySelector("#pool-status");
@@ -8,21 +9,6 @@ const candidates = document.querySelector("#candidates");
 const options = document.querySelector("#options");
 const result = document.querySelector("#result");
 const selected = document.querySelector("#selected");
-
-function skillCard(skill, heading = "h3") {
-  const card = document.createElement("article");
-  card.className = "skill";
-  const name = document.createElement(heading);
-  name.textContent = skill.name;
-  const source = document.createElement("p");
-  source.className = "skill-source";
-  source.textContent = skill.sources.join("、");
-  const description = document.createElement("p");
-  description.className = "skill-description";
-  description.textContent = skill.description;
-  card.append(name, source, description);
-  return card;
-}
 
 function pickSkill(skill) {
   candidates.hidden = true;

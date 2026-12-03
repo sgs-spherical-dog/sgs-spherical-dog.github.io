@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="面杀工具。陈寿的「点墨」从技能池抽取两个候选，选择一个获得或替换。">
+    <title>陈寿 · 点墨 · sgs · 茆檐</title>
+    <link rel="stylesheet" href="../../assets/site.css?v=4">
+    <link rel="stylesheet" href="../../assets/skill-tools.css">
+    <link rel="stylesheet" href="dianmo.css">
+    <script src="dianmo.mjs" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="site">
+      <header class="masthead">
+        <a class="brand" href="../../">茆檐</a>
+        <nav aria-label="主导航">
+          <a href="../../">主页</a>
+          <a href="../../text/">将池-文字版</a>
+          <a href="../../cards/">将池-制图版</a>
+        </nav>
+      </header>
+      <main id="main" class="skill-tool dianmo-page">
+        <a href="../../#tools">面杀工具</a>
+        <h1>陈寿<span>点墨</span></h1>
+        <div class="draw-controls">
+          <button id="draw" class="primary" type="button" disabled>点击抽取技能</button>
+          <p id="pool-status" role="status">正在载入技能池…</p>
+        </div>
+        <details id="library" class="skill-library" hidden>
+          <summary>查看技能池</summary>
+          <div id="library-skills" class="skill-grid"></div>
+        </details>
+        <section id="candidates" aria-labelledby="pick-title" hidden>
+          <h2 id="pick-title" tabindex="-1">选择一个候选技能</h2>
+          <div id="options" class="skill-grid"></div>
+        </section>
+        <section aria-labelledby="slots-title">
+          <h2 id="slots-title" tabindex="-1">已获得技能 <span id="slot-count" class="slot-count">0/4</span></h2>
+          <p id="slot-status" class="slot-status" role="status"></p>
+          <div id="slots" class="skill-grid"></div>
+        </section>
+        <noscript><p>请启用 JavaScript 使用点墨。</p></noscript>
+      </main>
+      <footer class="footer"><a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
+    </div>
+  </body>
+</html>
