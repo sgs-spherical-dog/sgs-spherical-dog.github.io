@@ -67,11 +67,27 @@ td.code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: .9rem
 .pagination button:not(:disabled), dialog button { cursor: pointer; }
 .pagination button:disabled { opacity: .5; }
 .pagination[hidden] { display: none; }
-dialog { width: min(35rem, calc(100% - 2rem)); max-height: 92svh; padding: .8rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); color: var(--ink); }
+dialog { width: min(38rem, calc(100% - 1rem)); max-height: 92svh; padding: .8rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: #101b15be; }
 .preview-header { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .6rem; }
 .preview-header h2 { font-size: 1.08rem; margin: 0; }
-#preview-image { width: min(100%, 30rem, calc(62svh * 480 / 674)); margin-inline: auto; }
+.preview-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.25rem, 1.5vw, .75rem);
+}
+.preview-stage .preview-step {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+.preview-stage .preview-step:disabled { cursor: default; opacity: .45; }
+#preview-image { width: min(100%, 30rem, calc(74svh * 480 / 674)); margin-inline: auto; }
 @media (max-width: 52rem) {
   .text-edition thead {
     position: absolute;

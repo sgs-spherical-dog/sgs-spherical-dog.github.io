@@ -14,12 +14,19 @@ const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const pageNumber = document.querySelector("#page-number");
 const dialog = document.querySelector("#preview");
+const previewTitle = dialog?.querySelector("#preview-title");
+const previewImage = dialog?.querySelector("#preview-image");
+const previewPrevious = dialog?.querySelector("#preview-previous");
+const previewNext = dialog?.querySelector("#preview-next");
 const pageSize = isTextEdition ? 12 : 24;
 const fold = value => value.normalize("NFKC").toLowerCase();
 const plainText = parts => parts.map(part => part.text).join("");
 
 let records = [];
+let filteredRecords = [];
 let page = 0;
+let previewRows = [];
+let previewIndex = 0;
 
 function artFrame([atlas, column, row, rows], title, eager = false) {
   const frame = document.createElement("span");
@@ -37,22 +44,46 @@ function artFrame([atlas, column, row, rows], title, eager = false) {
   return frame;
 }
 
-function renderArt(cell, images, name, label) {
+function artTitle(record, label, images, index) {
+  return record.name + label + (images.length > 1 ? " " + (index + 1) : "");
+}
+
+function showPreview(coords, title) {
+  previewTitle.textContent = title;
+  previewImage.replaceChildren(artFrame(coords, title, true));
+  previewPrevious.disabled = previewIndex === 0;
+  previewNext.disabled = previewIndex === previewRows.length - 1;
+}
+
+function openPreview(record, coords, title) {
+  previewRows = filteredRecords.filter(row => row.images?.length || row.noteImages?.length);
+  previewIndex = previewRows.indexOf(record);
+  showPreview(coords, title);
+  dialog.showModal();
+}
+
+function movePreview(delta) {
+  const nextIndex = previewIndex + delta;
+  const record = previewRows[nextIndex];
+  if (!record) return;
+  previewIndex = nextIndex;
+  const hasCard = Boolean(record.images?.length);
+  const images = hasCard ? record.images : record.noteImages;
+  showPreview(images[0], artTitle(record, hasCard ? "卡图" : "备注图", images, 0));
+}
+
+function renderArt(cell, record, images, label) {
   if (!images?.length) return;
   const art = document.createElement("div");
   art.className = "art-grid";
   images.forEach((coords, index) => {
-    const title = name + label + (images.length > 1 ? " " + (index + 1) : "");
+    const title = artTitle(record, label, images, index);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "art-button";
     button.setAttribute("aria-label", "放大" + title);
     button.append(artFrame(coords, title));
-    button.addEventListener("click", () => {
-      document.querySelector("#preview-title").textContent = title;
-      document.querySelector("#preview-image").replaceChildren(artFrame(coords, title, true));
-      dialog.showModal();
-    });
+    button.addEventListener("click", () => openPreview(record, coords, title));
     art.append(button);
   });
   cell.append(art);
@@ -89,7 +120,7 @@ function renderRow(record) {
     renderRichText(mainCell, record.skills);
   } else {
     mainCell.className = "art-cell";
-    renderArt(mainCell, record.images, record.name, "卡图");
+    renderArt(mainCell, record, record.images, "卡图");
   }
 
   const state = document.createElement("span");
@@ -105,7 +136,7 @@ function renderRow(record) {
   const note = row.insertCell();
   note.className = "note";
   renderRichText(note, record.note);
-  renderArt(note, record.noteImages, record.name, "备注图");
+  renderArt(note, record, record.noteImages, "备注图");
   if (isTextEdition) {
     // Preserve table semantics when narrow layouts display rows as grids.
     row.setAttribute("role", "row");
@@ -118,14 +149,14 @@ function renderRow(record) {
 
 function render() {
   const query = fold(search.value.trim());
-  const selected = records.filter(record => (!faction.value || faction.value === record.faction) &&
+  filteredRecords = records.filter(record => (!faction.value || faction.value === record.faction) &&
     (!status.value || status.value === record.status) && record.search.includes(query));
-  const pageCount = Math.ceil(selected.length / pageSize);
+  const pageCount = Math.ceil(filteredRecords.length / pageSize);
   page = Math.min(page, Math.max(0, pageCount - 1));
-  body.replaceChildren(...selected.slice(page * pageSize, (page + 1) * pageSize).map(renderRow));
-  table.hidden = selected.length === 0;
+  body.replaceChildren(...filteredRecords.slice(page * pageSize, (page + 1) * pageSize).map(renderRow));
+  table.hidden = filteredRecords.length === 0;
   pagination.hidden = pageCount < 2;
-  summary.textContent = selected.length ? "共 " + selected.length + " 条记录" : "没有符合条件的记录";
+  summary.textContent = filteredRecords.length ? "共 " + filteredRecords.length + " 条记录" : "没有符合条件的记录";
   pageNumber.textContent = (page + 1) + " / " + pageCount;
   previous.disabled = page === 0;
   next.disabled = page + 1 >= pageCount;
@@ -151,6 +182,18 @@ function turnPage(delta) {
 
 previous.addEventListener("click", () => turnPage(-1));
 next.addEventListener("click", () => turnPage(1));
+
+if (dialog) {
+  previewPrevious.addEventListener("click", () => movePreview(-1));
+  previewNext.addEventListener("click", () => movePreview(1));
+  document.addEventListener("keydown", event => {
+    if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      movePreview(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+}
 
 fetch(source, {cache: "no-cache"}).then(response => {
   if (!response.ok) throw new Error("Unable to load roster");

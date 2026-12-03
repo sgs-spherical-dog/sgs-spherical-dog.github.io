@@ -6,8 +6,8 @@
     <meta name="description" content="个人将池汇总制图版，浏览武将卡图、将池状态和备注。">
     <title>个人将池汇总制图版 · sgs · Spherical-Dog</title>
     <link rel="stylesheet" href="../assets/site.css">
-    <link rel="stylesheet" href="cards.css?v=3">
-    <script src="cards.js?v=3" defer></script>
+    <link rel="stylesheet" href="cards.css?v=4">
+    <script src="cards.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -61,10 +61,14 @@
     </div>
     <dialog id="preview" aria-labelledby="preview-title">
       <div class="preview-header">
-        <h2 id="preview-title"></h2>
-        <form method="dialog"><button type="submit">关闭</button></form>
+        <h2 id="preview-title" aria-live="polite" aria-atomic="true"></h2>
+        <form method="dialog"><button type="submit" autofocus>关闭</button></form>
       </div>
-      <div id="preview-image"></div>
+      <div class="preview-stage">
+        <button id="preview-previous" class="preview-step" type="button" aria-label="上一行" title="上一行"><span aria-hidden="true">‹</span></button>
+        <div id="preview-image"></div>
+        <button id="preview-next" class="preview-step" type="button" aria-label="下一行" title="下一行"><span aria-hidden="true">›</span></button>
+      </div>
     </dialog>
   </body>
 </html>
