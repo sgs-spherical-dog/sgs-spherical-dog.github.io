@@ -1,4 +1,4 @@
-function readSkills(parts) {
+export function readSkills(parts) {
   const lines = [[]];
   for (const part of parts) {
     part.text.split(/\r\n|\r|\n/).forEach((text, index) => {

@@ -1,4 +1,5 @@
 import {artFrame, renderRichText} from "../../assets/roster-display.mjs";
+import {readSkills} from "../bolan/skill-pool.mjs?v=3";
 
 const numbers = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 const playerCount = document.querySelector("#player-count");
@@ -113,8 +114,12 @@ function resultItem(general) {
   name.textContent = general.name;
   const meta = document.createElement("span");
   meta.className = "general-meta";
-  meta.textContent = [general.code, general.faction, general.status].join(" · ");
+  meta.textContent = [general.code, general.faction].join(" · ");
   button.append(name, meta);
+  const skills = document.createElement("span");
+  skills.className = "general-skill-names";
+  skills.textContent = general.skillNames.join("、");
+  button.append(skills);
   button.addEventListener("click", () => {
     results.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
     candidate = general;
@@ -213,10 +218,11 @@ try {
     loadRoster("../../cards/cards.json"),
   ]);
   const images = new Map(cardRoster.map(general => [generalKey(general), general.images[0]]));
-  roster = textRoster.map(general => ({
+  roster = textRoster.filter(general => general.status !== "不在将池").map(general => ({
     ...general,
     art: images.get(generalKey(general)),
     search: fold(`${general.name} ${general.code} ${general.faction}`),
+    skillNames: readSkills(general.skills).map(skill => skill.name),
   }));
   status.hidden = true;
   renderSeats();

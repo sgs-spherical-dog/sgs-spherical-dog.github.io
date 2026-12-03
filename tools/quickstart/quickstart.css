@@ -106,6 +106,7 @@
 }
 #search-results button[aria-pressed="true"] { border-color: var(--accent); background: var(--panel); }
 .general-meta { color: var(--muted); font-size: .85rem; font-weight: 500; }
+.general-skill-names { flex-basis: 100%; color: var(--accent); font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
 .dialog-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; }
 .detail-actions { justify-content: flex-start; margin: 0 0 .8rem; }
 .detail-body { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
