@@ -1,7 +1,7 @@
 [
 {"code":"DE001","name":"疑曹操","faction":"魔","status":"即将加入","color":"ADD5FF","images":[[1,0,0,3]],"note":[]},
 {"code":"DE001","name":"疑曹操异画","faction":"魔","status":"即将加入","color":"ADD5FF","images":[[1,1,0,3]],"note":[]},
-{"code":"JIN&WEI404","name":"梦司马昭","faction":"晋/魏","status":"在将池","color":null,"images":[[1,2,0,3],[1,3,0,3]],"note":[]},
+{"code":"JIN&WEI404","name":"梦司马昭","faction":"晋/魏","status":"在将池","color":null,"images":[[1,2,0,3]],"noteImages":[[1,3,0,3]],"note":[]},
 {"code":"JIN001","name":"线下司马懿","faction":"晋","status":"不在将池","color":"FF0000","images":[[1,0,1,3]],"note":[]},
 {"code":"JIN001","name":"ol司马懿改","faction":"晋","status":"在将池","color":null,"images":[[1,1,1,3]],"note":[{"text":"“"},{"text":"雄志","bold":true},{"text":"”使用【杀】无次数限制且不计入次数限制"}]},
 {"code":"JIN002","name":"张春华改","faction":"晋","status":"在将池","color":null,"images":[[1,2,1,3]],"note":[]},

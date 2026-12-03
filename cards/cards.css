@@ -48,6 +48,7 @@ td.code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: .9rem
   font-size: .88rem;
 }
 .note { min-width: 9.25rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .93rem; }
+.note > .art-grid:not(:first-child) { margin-top: .5rem; }
 .kai { font-family: "Kaiti SC", "STKaiti", "KaiTi", serif; }
 .text-edition table { min-width: 0; }
 .text-edition tbody :is(th, td) { vertical-align: top; }

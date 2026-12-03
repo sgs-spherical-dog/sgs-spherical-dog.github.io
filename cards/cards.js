@@ -37,12 +37,12 @@ function artFrame([atlas, column, row, rows], title, eager = false) {
   return frame;
 }
 
-function renderArt(cell, record) {
-  cell.className = "art-cell";
+function renderArt(cell, images, name, label) {
+  if (!images?.length) return;
   const art = document.createElement("div");
   art.className = "art-grid";
-  record.images.forEach((coords, index) => {
-    const title = record.name + "卡图" + (record.images.length > 1 ? " " + (index + 1) : "");
+  images.forEach((coords, index) => {
+    const title = name + label + (images.length > 1 ? " " + (index + 1) : "");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "art-button";
@@ -88,7 +88,8 @@ function renderRow(record) {
     mainCell.className = "skills";
     renderRichText(mainCell, record.skills);
   } else {
-    renderArt(mainCell, record);
+    mainCell.className = "art-cell";
+    renderArt(mainCell, record.images, record.name, "卡图");
   }
 
   const state = document.createElement("span");
@@ -104,6 +105,7 @@ function renderRow(record) {
   const note = row.insertCell();
   note.className = "note";
   renderRichText(note, record.note);
+  renderArt(note, record.noteImages, record.name, "备注图");
   if (isTextEdition) {
     // Preserve table semantics when narrow layouts display rows as grids.
     row.setAttribute("role", "row");
