@@ -80,6 +80,9 @@ main { flex: 1; padding-block: clamp(3rem, 11vw, 8rem); }
 .section-name { color: var(--accent); font-size: 2rem; font-weight: 720; }
 .section-description, .section-note { color: var(--muted); }
 .section-note { margin: 0; max-width: 36rem; }
+.tool-link { align-items: center; }
+.tool-link img { width: 5.5rem; height: auto; border-radius: .25rem; }
+.tool-link .section-description { display: block; }
 .footer { border-top: 1px solid var(--line); padding-block: 1.1rem 1.8rem; }
 
 .skip {

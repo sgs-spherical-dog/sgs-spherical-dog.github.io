@@ -1,0 +1,51 @@
+.bolan-page { padding-block: clamp(2rem, 6vw, 4rem); }
+.bolan-page h1 {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: .6rem 0 1.25rem;
+  color: var(--accent);
+  font-size: clamp(2.35rem, 6vw, 3.5rem);
+  line-height: 1.15;
+}
+.bolan-page h1 span { color: var(--muted); font-size: 1.1rem; font-weight: 620; }
+.draw-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+.draw-controls p { margin: 0; color: var(--muted); }
+.bolan-page button {
+  min-height: 2.75rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--accent);
+  border-radius: .4rem;
+  background: var(--paper);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.bolan-page button:hover { background: var(--panel); }
+.bolan-page button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bolan-page button:disabled { cursor: default; opacity: .5; }
+.bolan-page .primary { padding-inline: 1.15rem; background: var(--accent); color: white; }
+.bolan-page .primary:not(:disabled):hover { background: #174632; }
+.bolan-page section { margin-top: 1.5rem; }
+.bolan-page h2 { margin: 0 0 .65rem; font-size: 1.15rem; }
+.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.skill {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+}
+.skill h3 { margin: 0; color: var(--accent); font-size: 1.25rem; }
+.skill p { margin: 0; }
+.skill-source { color: var(--muted); font-size: .9rem; }
+.skill-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.skill button { margin-top: auto; align-self: start; }
+#selected { max-width: 42rem; }
+#selected .skill { border-top: .2rem solid var(--accent); }
+@media (max-width: 45rem) {
+  .skill-grid { grid-template-columns: 1fr; }
+}
