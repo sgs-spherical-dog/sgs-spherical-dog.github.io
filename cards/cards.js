@@ -46,8 +46,8 @@ function artFrame([atlas, column, row, rows], title, eager = false) {
 }
 
 function artTitle(record, label, images, index) {
-  const alternate = label === "备注图" && record.noteImageLabels?.[index];
-  if (alternate) return alternate;
+  const noteLabel = label === "备注图" && record.noteImageLabels?.[index];
+  if (noteLabel) return noteLabel;
   return record.name + label + (images.length > 1 ? " " + (index + 1) : "");
 }
 
@@ -87,7 +87,7 @@ function renderArt(cell, record, images, label) {
     button.setAttribute("aria-label", "放大" + title);
     button.append(artFrame(coords, title));
     button.addEventListener("click", () => openPreview(record, coords, title));
-    if (label === "备注图" && record.noteImageLabels?.[index]) {
+    if (label === "备注图" && record.noteImageLabels?.[index]?.startsWith("异画：")) {
       const item = document.createElement("div");
       item.className = "labeled-art";
       const prefix = document.createElement("span");
