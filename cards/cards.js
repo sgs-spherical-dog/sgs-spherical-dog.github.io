@@ -22,6 +22,15 @@ const previewNext = dialog?.querySelector("#preview-next");
 const pageSize = isTextEdition ? 12 : 24;
 const fold = value => value.normalize("NFKC").toLowerCase();
 const plainText = parts => parts.map(part => part.text).join("");
+const noteResize = isTextEdition ? new ResizeObserver(entries => {
+  for (const {target} of entries) updateNoteToggle(target);
+}) : null;
+
+if (isTextEdition) {
+  document.fonts.addEventListener("loadingdone", () => {
+    for (const content of body.querySelectorAll(".note-content")) updateNoteToggle(content);
+  });
+}
 
 let records = [];
 let filteredRecords = [];
@@ -109,11 +118,70 @@ function renderRichText(cell, parts) {
     if (part.underline) span.style.textDecoration = "underline";
     if (part.color) span.style.color = part.color;
     if (part.kai) span.className = "kai";
+    if (part.skillName) span.classList.add("skill-name");
     cell.append(span);
   }
 }
 
-function renderRow(record) {
+function markSkillNames(parts, skillNames) {
+  let atLineStart = true;
+  return parts.flatMap((part, index) => {
+    // Bold text is a heading only when it starts a line and has a heading separator.
+    const heading = atLineStart && part.bold && part.text.match(/^((?:(?:10|[A2-9JQK]) )?)(\p{Script=Han}+)/u);
+    if (part.text) atLineStart = /[\r\n]$/.test(part.text);
+    if (!heading) return part;
+
+    const [title, prefix, name] = heading;
+    const rest = part.text.slice(title.length);
+    const following = rest || parts[index + 1]?.text || "";
+    // A remark can also use an existing skill name as a standalone section title.
+    const sectionTitle = skillNames.has(name) && /^（[^）\r\n]+）(?:[\r\n]|$)/u.test(following);
+    if (!/^[\u3000\t]/u.test(following) && !sectionTitle) return part;
+
+    skillNames.add(name);
+    return [
+      ...(prefix ? [{...part, text: prefix}] : []),
+      {...part, text: name, skillName: true},
+      ...(rest ? [{...part, text: rest}] : []),
+    ];
+  });
+}
+
+function updateNoteToggle(content) {
+  if (content.classList.contains("is-collapsed")) {
+    content.nextElementSibling.hidden = content.scrollHeight <= content.clientHeight;
+  }
+}
+
+function renderTextNote(cell, record, index, skillNames) {
+  if (!record.note.length) return;
+
+  const content = document.createElement("div");
+  content.id = `note-${index}`;
+  content.className = "note-content is-collapsed";
+  renderRichText(content, markSkillNames(record.note, skillNames));
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "note-toggle";
+  toggle.hidden = true;
+  toggle.textContent = "展开";
+  toggle.setAttribute("aria-label", `展开${record.name}的备注`);
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", content.id);
+  toggle.addEventListener("click", () => {
+    const collapsed = content.classList.toggle("is-collapsed");
+    const label = collapsed ? "展开" : "收起";
+    toggle.textContent = label;
+    toggle.setAttribute("aria-label", `${label}${record.name}的备注`);
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    if (collapsed) toggle.scrollIntoView({block: "nearest"});
+  });
+  cell.append(content, toggle);
+  noteResize.observe(content);
+}
+
+function renderRow(record, index) {
   const row = document.createElement("tr");
   const id = row.insertCell();
   id.className = "code";
@@ -127,9 +195,10 @@ function renderRow(record) {
   row.append(name);
 
   const mainCell = row.insertCell();
+  const skillNames = isTextEdition ? new Set() : null;
   if (isTextEdition) {
     mainCell.className = "skills";
-    renderRichText(mainCell, record.skills);
+    renderRichText(mainCell, markSkillNames(record.skills, skillNames));
   } else {
     mainCell.className = "art-cell";
     renderArt(mainCell, record, record.images, "卡图");
@@ -147,14 +216,16 @@ function renderRow(record) {
   stateCell.append(state);
   const note = row.insertCell();
   note.className = "note";
-  renderRichText(note, record.note);
-  renderArt(note, record, record.noteImages, "备注图");
   if (isTextEdition) {
+    renderTextNote(note, record, index, skillNames);
     // Preserve table semantics when narrow layouts display rows as grids.
     row.setAttribute("role", "row");
     for (const cell of row.cells) {
       cell.setAttribute("role", cell === name ? "rowheader" : "cell");
     }
+  } else {
+    renderRichText(note, record.note);
+    renderArt(note, record, record.noteImages, "备注图");
   }
   return row;
 }
@@ -187,6 +258,7 @@ function render() {
     (!statuses.size || statuses.has(record.status)) && record.search.includes(query));
   const pageCount = Math.ceil(filteredRecords.length / pageSize);
   page = Math.min(page, Math.max(0, pageCount - 1));
+  noteResize?.disconnect();
   body.replaceChildren(...filteredRecords.slice(page * pageSize, (page + 1) * pageSize).map(renderRow));
   table.hidden = filteredRecords.length === 0;
   pagination.hidden = pageCount < 2;

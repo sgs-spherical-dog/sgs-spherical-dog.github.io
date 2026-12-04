@@ -100,6 +100,35 @@ td.code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: .9rem
 }
 .text-edition .skills { width: 48%; }
 .text-edition .note { width: 22%; }
+@font-face {
+  font-family: "Alimama DaoLiTi";
+  src: url("../assets/fonts/AlimamaDaoLiTi.woff2") format("woff2");
+  font-display: swap;
+}
+.text-edition .skill-name {
+  font-family: "Alimama DaoLiTi", "LiSu", "STLiti", "隶书", serif;
+  line-height: 1;
+}
+.note-content.is-collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.note-toggle {
+  min-height: 2.25rem;
+  margin-inline-start: -.25rem;
+  padding: .25rem;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
 .pagination { display: flex; align-items: center; gap: .7rem; justify-content: flex-end; margin-top: 1rem; }
 .pagination button:not(:disabled), dialog button { cursor: pointer; }
 .pagination button:disabled { opacity: .5; }
