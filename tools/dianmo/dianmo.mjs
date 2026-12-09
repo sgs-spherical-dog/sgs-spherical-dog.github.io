@@ -56,7 +56,7 @@ function renderSlots() {
 
 function choose(skill, button) {
   pending = skill;
-  options.querySelectorAll("button").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+  options.querySelectorAll("button[aria-pressed]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
   const instruction = owned.every(Boolean) ? "四栏已满，请选择要替换的技能。" : "请选择空栏或要替换的技能。";
   slotStatus.textContent = `已选「${skill.name}」。${instruction}`;
   renderSlots();

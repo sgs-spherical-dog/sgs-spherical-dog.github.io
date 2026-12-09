@@ -27,9 +27,11 @@ const noteResize = isTextEdition ? new ResizeObserver(entries => {
 }) : null;
 
 if (isTextEdition) {
-  document.fonts.addEventListener("loadingdone", () => {
+  const refreshNotes = () => {
     for (const content of body.querySelectorAll(".note-content")) updateNoteToggle(content);
-  });
+  };
+  document.fonts.addEventListener("loadingdone", refreshNotes);
+  document.addEventListener("sgs:glossary-updated", refreshNotes);
 }
 
 let records = [];
@@ -148,8 +150,13 @@ function markSkillNames(parts, skillNames) {
 }
 
 function updateNoteToggle(content) {
-  if (content.classList.contains("is-collapsed")) {
+  const collapsed = content.classList.contains("is-collapsed");
+  if (collapsed) {
     content.nextElementSibling.hidden = content.scrollHeight <= content.clientHeight;
+  }
+  const visibleBottom = collapsed ? content.getBoundingClientRect().bottom : Infinity;
+  for (const term of content.querySelectorAll("[data-glossary-term]")) {
+    term.tabIndex = term.getBoundingClientRect().bottom > visibleBottom + 1 ? -1 : 0;
   }
 }
 
@@ -288,7 +295,7 @@ document.addEventListener("click", event => {
   }
 });
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || dialog?.open) return;
+  if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
   const open = filterMenus.find(menu => menu.open);
   if (open) {
     open.open = false;
@@ -312,7 +319,7 @@ if (dialog) {
   previewPrevious.addEventListener("click", () => movePreview(-1));
   previewNext.addEventListener("click", () => movePreview(1));
   document.addEventListener("keydown", event => {
-    if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!dialog.open || !dialog.contains(event.target) || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       movePreview(event.key === "ArrowLeft" ? -1 : 1);
