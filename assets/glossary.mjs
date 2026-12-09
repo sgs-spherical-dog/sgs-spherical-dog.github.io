@@ -9,7 +9,8 @@ function wrapTerms(nodes, pattern) {
     return {node, start, end: text.length};
   });
 
-  const matches = [...text.matchAll(pattern)];
+  const currentTerm = nodes[0].parentElement.closest(".glossary-definition")?.dataset.currentTerm;
+  const matches = [...text.matchAll(pattern)].filter(match => match[0] !== currentTerm);
   // Work backwards so each match retains its original text offsets.
   for (const match of matches.reverse()) {
     const finish = match.index + match[0].length;
@@ -117,7 +118,15 @@ function setupDialog(entries) {
     if (!entry) return;
     category.textContent = entry.category;
     title.textContent = term;
-    definition.textContent = entry.description || "具体解释待补充。";
+    definition.dataset.currentTerm = term;
+    const description = entry.description || "具体解释待补充。";
+    const parts = description.split(/\*\*([^*\n]+)\*\*/u).map((text, index) => {
+      if (index % 2 === 0) return document.createTextNode(text);
+      const emphasis = document.createElement("strong");
+      emphasis.textContent = text;
+      return emphasis;
+    });
+    definition.replaceChildren(...parts);
     if (dialog.open) {
       dialog.scrollTop = 0;
       close.focus({preventScroll: true});
