@@ -3,7 +3,7 @@
 [sgs 网站](https://sgs-spherical-dog.github.io/) 收录个人将池汇总、面杀工具与规则详解。
 
 - `index.html` 是站点首页。
-- `tools/quickstart/` 是「创建牌局」工具，支持 2–10 人排位、选将、换将及死亡标记。技能和备注取自文字版，主卡图取自制图版，两份数据按武将编号和名称对应。牌局码记录人数与各座位的武将，`share-ids.json` 按固定顺序保存编号，新增武将时只追加条目。
+- `tools/quickstart/` 是「创建牌局」工具，支持 2–10 人排位、选将、隐匿座位、换将及死亡标记。技能和备注取自文字版，主卡图取自制图版，两份数据按武将编号和名称对应。隐匿座位用隐匿者卡图占位，实际亮将后登记武将。牌局码记录人数、已公开的武将和隐匿座位，含隐匿座位时采用 `SGS2`，原有 `SGS1` 牌局码也可导入。`share-ids.json` 按固定顺序保存编号，新增武将时只追加条目。
 - `text/` 保存文字版页面和武将技能数据，来源为本地文字版工作簿。技能标题使用[阿里妈妈刀隶体](https://www.alibabafonts.com/#/more)，版权所有者为淘宝（中国）软件有限公司。[字体授权](assets/fonts/AlimamaDaoLiTi-LICENSE.txt)
 - `cards/` 保存制图版页面、数据和 WebP 图集，来源为本地制图版工作簿。两版共用 `cards.js` 和 `cards.css`。
   `cards.json` 的 `images` 对应工作簿 D 列的卡图，`noteImages` 对应 E 列的备注图，`note` 保留备注文字。

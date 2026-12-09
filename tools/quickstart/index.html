@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="../../assets/site.css?v=7">
     <script type="module" src="../../assets/glossary.mjs?v=2"></script>
     <link rel="stylesheet" href="../../assets/skill-tools.css">
-    <link rel="stylesheet" href="quickstart.css?v=4">
-    <script src="quickstart.mjs?v=3" type="module"></script>
+    <link rel="stylesheet" href="quickstart.css?v=5">
+    <script src="quickstart.mjs?v=4" type="module"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -46,6 +46,7 @@
               <h2 id="picker-title"></h2>
               <button id="cancel-picker" type="button">关闭</button>
             </div>
+            <button id="mark-hidden" type="button">设为隐匿者</button>
             <label class="search-label" for="general-search">搜索武将</label>
             <input id="general-search" type="search" placeholder="名称或编号" autocomplete="off" autofocus>
             <p id="result-count" role="status"></p>
@@ -75,7 +76,7 @@
               <button id="cancel-import" type="button">关闭</button>
             </div>
             <label for="import-code">牌局码</label>
-            <textarea id="import-code" class="share-code" rows="2" placeholder="粘贴以 SGS1- 开头的牌局码" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus></textarea>
+            <textarea id="import-code" class="share-code" rows="2" placeholder="粘贴牌局码" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus></textarea>
             <div class="dialog-actions">
               <p id="import-error" class="share-message" role="alert"></p>
               <button class="primary" type="submit">导入</button>
@@ -104,6 +105,7 @@
                 <div id="general-notes" class="rich-text"></div>
               </section>
             </div>
+            <p id="hidden-hint" hidden>游戏里亮将后再登记已公开的武将。</p>
           </div>
         </dialog>
         <noscript><p>请启用 JavaScript 使用创建牌局工具。</p></noscript>

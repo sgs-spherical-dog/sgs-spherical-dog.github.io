@@ -1,6 +1,6 @@
 import {artFrame, renderRichText} from "../../assets/roster-display.mjs";
 import {readSkills} from "../bolan/skill-pool.mjs?v=3";
-import {decodeShareCode, encodeShareCode} from "./share-code.mjs";
+import {decodeShareCode, encodeShareCode} from "./share-code.mjs?v=2";
 
 const numbers = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 const playerCount = document.querySelector("#player-count");
@@ -11,7 +11,9 @@ const picker = document.querySelector("#picker");
 const search = document.querySelector("#general-search");
 const results = document.querySelector("#search-results");
 const confirm = document.querySelector("#confirm-general");
+const markHidden = document.querySelector("#mark-hidden");
 const detail = document.querySelector("#general-detail");
+const changeGeneral = document.querySelector("#change-general");
 const toggleDead = document.querySelector("#toggle-dead");
 const exportButton = document.querySelector("#open-export");
 const importButton = document.querySelector("#open-import");
@@ -23,6 +25,8 @@ const copyFeedback = document.querySelector("#copy-feedback");
 const importError = document.querySelector("#import-error");
 const shareStatus = document.querySelector("#share-status");
 
+const hiddenGeneral = {name: "隐匿者"};
+const revealAction = "登记已亮出的武将";
 const lineup = numbers.map(() => ({general: null, dead: false}));
 const generalKey = ({code, name}) => JSON.stringify([code, name]);
 const fold = value => value.normalize("NFKC").toLowerCase();
@@ -34,6 +38,15 @@ let idsByGeneral;
 let generalsById;
 
 function portrait(general, eager = false) {
+  if (general === hiddenGeneral) {
+    const frame = document.createElement("span");
+    frame.className = "art-frame hidden-portrait";
+    const image = document.createElement("img");
+    image.src = new URL("hidden-general.webp", import.meta.url);
+    image.alt = "隐匿者武将卡图";
+    frame.append(image);
+    return frame;
+  }
   if (general.art) return artFrame(general.art, `${general.name}武将卡图`, eager);
   const placeholder = document.createElement("span");
   placeholder.className = "art-frame portrait-placeholder";
@@ -61,7 +74,8 @@ function seatItem(index, count, own) {
   button.type = "button";
   if (player.general) {
     button.className = "seat-card";
-    button.setAttribute("aria-label", `${seatLabel(index)} ${player.general.name}${player.dead ? "，死亡" : ""}，查看技能`);
+    const action = player.general === hiddenGeneral ? "查看隐匿座位" : "查看技能";
+    button.setAttribute("aria-label", `${seatLabel(index)} ${player.general.name}${player.dead ? "，死亡" : ""}，${action}`);
     const name = document.createElement("span");
     name.className = "seat-name";
     name.textContent = player.general.name;
@@ -156,11 +170,20 @@ function openPicker(index) {
   targetSeat = index;
   candidate = null;
   search.value = "";
-  const action = lineup[index].general ? "更改武将" : "选择武将";
+  const general = lineup[index].general;
+  const hidden = general === hiddenGeneral;
+  const action = hidden ? revealAction : general ? "更改武将" : "选择武将";
+  markHidden.hidden = hidden;
   document.querySelector("#picker-title").textContent = `${seatLabel(index)} ${action}`;
   renderResults();
   picker.showModal();
   search.focus();
+}
+
+function recordGeneral(general) {
+  lineup[targetSeat].general = general;
+  picker.close();
+  renderSeats();
 }
 
 function renderDetailStatus() {
@@ -172,15 +195,23 @@ function renderDetailStatus() {
 function openDetail(index) {
   detailIndex = index;
   const general = lineup[index].general;
+  const hidden = general === hiddenGeneral;
+  detail.toggleAttribute("data-hidden-general", hidden);
   document.querySelector("#general-title").textContent = general.name;
   document.querySelector("#general-image").replaceChildren(portrait(general, true));
+  changeGeneral.textContent = hidden ? revealAction : "更改武将";
+  changeGeneral.classList.toggle("primary", hidden);
+  document.querySelector(".detail-copy").hidden = hidden;
+  document.querySelector("#hidden-hint").hidden = !hidden;
   const skill = document.querySelector("#general-skills");
   skill.replaceChildren();
-  renderRichText(skill, general.skills);
   const notes = document.querySelector("#general-notes");
   notes.replaceChildren();
-  renderRichText(notes, general.note);
-  document.querySelector("#notes-section").hidden = !general.note.length;
+  if (!hidden) {
+    renderRichText(skill, general.skills);
+    renderRichText(notes, general.note);
+    document.querySelector("#notes-section").hidden = !general.note.length;
+  }
   renderDetailStatus();
   detail.showModal();
 }
@@ -199,6 +230,7 @@ function prepareShareIds(entries) {
 
 function exportLineup() {
   const ids = lineup.slice(0, Number(playerCount.value)).map(({general}) => {
+    if (general === hiddenGeneral) return null;
     return general ? idsByGeneral.get(generalKey(general)) : 0;
   });
   if (ids.includes(undefined)) {
@@ -217,7 +249,7 @@ function importLineup(ids) {
   const missing = [];
   lineup.forEach((player, index) => {
     const id = ids[index];
-    player.general = generalsById.get(id) ?? null;
+    player.general = id === null ? hiddenGeneral : generalsById.get(id) ?? null;
     player.dead = false;
     if (id && !player.general) missing.push(numbers[index]);
   });
@@ -231,18 +263,16 @@ playerCount.addEventListener("change", updateSeatOptions);
 mySeat.addEventListener("change", renderSeats);
 search.addEventListener("input", renderResults);
 document.querySelector("#cancel-picker").addEventListener("click", () => picker.close());
+markHidden.addEventListener("click", () => recordGeneral(hiddenGeneral));
 document.querySelector("#picker-form").addEventListener("submit", event => {
   event.preventDefault();
-  if (!candidate) return;
-  lineup[targetSeat].general = candidate;
-  picker.close();
-  renderSeats();
+  if (candidate) recordGeneral(candidate);
 });
 picker.addEventListener("close", () => focusSeat(targetSeat));
 detail.addEventListener("close", () => {
   if (!picker.open) focusSeat(detailIndex);
 });
-document.querySelector("#change-general").addEventListener("click", () => {
+changeGeneral.addEventListener("click", () => {
   detail.close();
   openPicker(detailIndex);
 });
