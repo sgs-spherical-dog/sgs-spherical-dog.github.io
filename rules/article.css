@@ -35,4 +35,10 @@
 .rule-entry :is(p, ol) { margin-block: .35rem; line-height: 1.8; }
 .rule-entry ol { padding-inline-start: 1.6rem; }
 .rule-entry .rule-note { color: var(--muted); }
+.rule-prose :is(p, ol) { margin-block: .85rem; line-height: 1.8; }
+.rule-prose ol { padding-inline-start: 1.6rem; }
+.rule-prose figure { margin: 1.2rem 0; }
+.rule-prose figure a { display: block; }
+.rule-prose figure img { display: block; max-width: 100%; height: auto; }
+.rule-prose figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
 .rules-article [id] { scroll-margin-top: 1rem; }
