@@ -1,0 +1,9 @@
+.page-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin-bottom: 1.8rem;
+}
+.section-link { display: grid; gap: .4rem; }
+.section-name { font-size: clamp(1.25rem, 3vw, 1.8rem); }
+@media (max-width: 42rem) {
+  .pool-grid { grid-template-columns: 1fr; }
+}

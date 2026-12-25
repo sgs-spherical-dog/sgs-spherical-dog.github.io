@@ -23,3 +23,12 @@ tbody tr.lord-row { background: #ffedb5; }
   .traits { display: inline; margin-left: .75rem; }
   .text-edition .note:not(:empty)::before { content: "FAQ"; }
 }
+.team-pool .filters { grid-template-columns: minmax(0, 3fr) minmax(9rem, 1fr); }
+.team-pool .filter-options { inset-inline: auto 0; }
+@media (max-width: 40rem) {
+  .team-pool .filters { grid-template-columns: 1fr; }
+}
+@media (min-width: 52.01rem) {
+  .team-pool .skills { width: 48%; }
+  .team-pool .note { width: 34%; }
+}

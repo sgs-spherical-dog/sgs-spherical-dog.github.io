@@ -3,12 +3,12 @@
 const collection = document.querySelector(".cards-page");
 const {edition, source} = collection.dataset;
 const isTextEdition = collection.classList.contains("text-edition");
-const isTournament = edition === "身份将池";
+const isTournament = edition === "身份将池" || collection.hasAttribute("data-tournament");
 const noteLabel = isTournament ? "FAQ" : "备注";
 const search = document.querySelector("#search");
 const faction = document.querySelector("#faction");
 const status = document.querySelector("#status");
-const filterMenus = [faction, status];
+const filterMenus = [faction, status].filter(Boolean);
 const summary = document.querySelector("#summary");
 const table = document.querySelector("#table-wrapper");
 const body = document.querySelector("#cards");
@@ -221,25 +221,27 @@ function renderRow(record, index) {
     renderArt(mainCell, record, record.images, "卡图");
   }
 
-  const state = document.createElement("span");
-  state.className = "state";
-  state.textContent = record.status;
-  if (record.isLord) {
-    row.classList.add("lord-row");
-    state.classList.add("lord");
-    if (record.lordOnly) {
-      const restriction = document.createElement("small");
-      restriction.textContent = "仅限主公使用";
-      state.append(restriction);
+  if (status) {
+    const state = document.createElement("span");
+    state.className = "state";
+    state.textContent = record.status;
+    if (record.isLord) {
+      row.classList.add("lord-row");
+      state.classList.add("lord");
+      if (record.lordOnly) {
+        const restriction = document.createElement("small");
+        restriction.textContent = "仅限主公使用";
+        state.append(restriction);
+      }
     }
+    if (record.color) {
+      state.style.setProperty("--state-color", "#" + record.color);
+      row.style.setProperty("--row-color", "#" + record.color);
+    }
+    const stateCell = row.insertCell();
+    stateCell.className = "state-cell";
+    stateCell.append(state);
   }
-  if (record.color) {
-    state.style.setProperty("--state-color", "#" + record.color);
-    row.style.setProperty("--row-color", "#" + record.color);
-  }
-  const stateCell = row.insertCell();
-  stateCell.className = "state-cell";
-  stateCell.append(state);
   const note = row.insertCell();
   note.className = "note";
   if (isTextEdition) {
@@ -279,7 +281,7 @@ function selectedValues(menu) {
 function render() {
   const query = fold(search.value.trim());
   const factions = selectedValues(faction);
-  const statuses = selectedValues(status);
+  const statuses = status ? selectedValues(status) : new Set();
   filteredRecords = records.filter(record => (!factions.size || factions.has(record.faction)) &&
     (!statuses.size || statuses.has(record.status)) && record.search.includes(query));
   const pageCount = Math.ceil(filteredRecords.length / pageSize);
@@ -350,7 +352,7 @@ fetch(source, {cache: "no-cache"}).then(response => {
   if (!response.ok) throw new Error("Unable to load roster");
   return response.json();
 }).then(data => {
-  if (isTournament) {
+  if (isTournament && status) {
     for (const record of data) {
       record.status = record.isLord ? "常备主公" : "其他武将";
     }
@@ -358,9 +360,9 @@ fetch(source, {cache: "no-cache"}).then(response => {
   records = data.map(record => ({...record, search: fold([
     record.code, record.name, record.faction, plainText(record.skills ?? []), plainText(record.note),
     ...(record.noteImageLabels ?? []),
-    ...(isTournament ? [record.status, record.lordOnly ? "仅限主公使用" : ""] : []),
+    ...(isTournament && status ? [record.status, record.lordOnly ? "仅限主公使用" : ""] : []),
   ].join(" "))}));
   setFilterChoices(faction, new Set(records.map(record => record.faction)));
-  setFilterChoices(status, new Set(records.map(record => record.status)));
+  if (status) setFilterChoices(status, new Set(records.map(record => record.status)));
   render();
 }).catch(() => { summary.textContent = edition + "加载失败，请刷新页面重试。"; });

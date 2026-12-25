@@ -3,13 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="26王战身份将池，按势力和常备主公筛选，查阅武将技能与 FAQ。">
-    <title>26王战 · 身份将池 · sgs · 茆檐</title>
+    <meta name="description" content="26王战将池导航，查阅身份将池与 3v3 血战到底将池的武将技能和 FAQ。">
+    <title>26王战 · sgs · 茆檐</title>
     <link rel="stylesheet" href="../assets/site.css?v=7">
-    <script type="module" src="../assets/glossary.mjs?v=2"></script>
-    <link rel="stylesheet" href="../cards/cards.css?v=7">
-    <link rel="stylesheet" href="roster.css?v=2">
-    <script src="../cards/cards.js?v=11" defer></script>
+    <link rel="stylesheet" href="navigation.css">
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -23,57 +20,27 @@
           <a href="./" aria-current="page">26王战</a>
         </nav>
       </header>
-      <main id="main" class="cards-page text-edition" data-edition="身份将池" data-source="roster.json">
-        <a class="back" href="../">主页</a>
-        <h1 class="page-title section-title">26王战<span>身份将池</span></h1>
-        <form id="filters" class="filters" role="search">
-          <label>搜索
-            <input id="search" type="search" placeholder="名称、技能或 FAQ">
-          </label>
-          <div class="filter-field">
-            <span id="faction-label">势力</span>
-            <details id="faction" class="filter-menu" data-default="全部势力">
-              <summary aria-labelledby="faction-label faction-value"><span id="faction-value">全部势力</span></summary>
-              <div class="filter-options" role="group" aria-labelledby="faction-label">
-                <div data-choices></div>
-                <button type="button" class="clear-filter" disabled>清除选择</button>
-              </div>
-            </details>
-          </div>
-          <div class="filter-field">
-            <span id="status-label">常备主公</span>
-            <details id="status" class="filter-menu" data-default="全部武将">
-              <summary aria-labelledby="status-label status-value"><span id="status-value">全部武将</span></summary>
-              <div class="filter-options" role="group" aria-labelledby="status-label">
-                <div data-choices></div>
-                <button type="button" class="clear-filter" disabled>清除选择</button>
-              </div>
-            </details>
-          </div>
-        </form>
-        <p id="summary" class="result-count" role="status" tabindex="-1">正在加载身份将池…</p>
-        <div id="table-wrapper" class="table-wrapper" hidden>
-          <table role="table" aria-label="身份将池">
-            <thead role="rowgroup">
-              <tr role="row">
-                <th scope="col" role="columnheader">势力</th>
-                <th scope="col" role="columnheader">名称</th>
-                <th scope="col" role="columnheader">技能</th>
-                <th scope="col" role="columnheader">常备主公</th>
-                <th scope="col" role="columnheader">FAQ</th>
-              </tr>
-            </thead>
-            <tbody id="cards" role="rowgroup"></tbody>
-          </table>
-        </div>
-        <nav id="pagination" class="pagination" aria-label="表格分页" hidden>
-          <button id="previous" type="button">上一页</button>
-          <span id="page-number"></span>
-          <button id="next" type="button">下一页</button>
-        </nav>
-        <noscript><p>请启用 JavaScript 以浏览身份将池。</p></noscript>
+      <main id="main" class="home">
+        <h1 class="page-title section-title">26王战</h1>
+        <section class="directory pool-grid" aria-labelledby="pool-title">
+          <h2 id="pool-title">将池</h2>
+          <a class="section-link" href="identity/">
+            <span class="section-name">身份将池</span>
+            <span class="section-description">138 个武将条目 · 194 组 FAQ</span>
+          </a>
+          <a class="section-link" href="3v3/">
+            <span class="section-name">3v3 血战到底将池</span>
+            <span class="section-description">128 个武将条目 · 150 组 FAQ</span>
+          </a>
+        </section>
+        <section id="rules" class="directory" aria-labelledby="rules-title">
+          <h2 id="rules-title">规则</h2>
+        </section>
+        <section id="resources" class="directory" aria-labelledby="resources-title">
+          <h2 id="resources-title">相关资料</h2>
+        </section>
       </main>
-      <footer class="footer"><a href="https://docs.qq.com/doc/DSVpSZnVaaWtST0Z3">来源 · 2026 三国杀王者之战 FAQ 解析手册</a> · <a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
+      <footer class="footer"><a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
     </div>
   </body>
 </html>
