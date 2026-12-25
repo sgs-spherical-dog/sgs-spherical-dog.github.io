@@ -7,3 +7,28 @@
 @media (max-width: 42rem) {
   .pool-grid { grid-template-columns: 1fr; }
 }
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+.chapters li, .manual {
+  padding: .8rem 1rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--accent);
+}
+.chapters li { position: relative; }
+.chapters li::marker { font-variant-numeric: tabular-nums; }
+.chapters a, .manual { text-decoration: none; font-weight: 600; }
+.chapters a::after { content: ""; position: absolute; inset: 0; }
+.chapters li:hover, .manual:hover { border-color: var(--accent); text-decoration: underline; }
+.manual { overflow-wrap: anywhere; text-wrap: balance; }
+.manual::after { content: " ↗"; }
+@media (max-width: 48rem) {
+  .chapters { grid-template-columns: 1fr; }
+}
