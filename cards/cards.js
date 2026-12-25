@@ -2,7 +2,9 @@
 
 const collection = document.querySelector(".cards-page");
 const {edition, source} = collection.dataset;
-const isTextEdition = edition === "文字版";
+const isTextEdition = collection.classList.contains("text-edition");
+const isTournament = edition === "身份将池";
+const noteLabel = isTournament ? "FAQ" : "备注";
 const search = document.querySelector("#search");
 const faction = document.querySelector("#faction");
 const status = document.querySelector("#status");
@@ -173,14 +175,14 @@ function renderTextNote(cell, record, index, skillNames) {
   toggle.className = "note-toggle";
   toggle.hidden = true;
   toggle.textContent = "展开";
-  toggle.setAttribute("aria-label", `展开${record.name}的备注`);
+  toggle.setAttribute("aria-label", `展开${record.name}的${noteLabel}`);
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", content.id);
   toggle.addEventListener("click", () => {
     const collapsed = content.classList.toggle("is-collapsed");
     const label = collapsed ? "展开" : "收起";
     toggle.textContent = label;
-    toggle.setAttribute("aria-label", `${label}${record.name}的备注`);
+    toggle.setAttribute("aria-label", `${label}${record.name}的${noteLabel}`);
     toggle.setAttribute("aria-expanded", String(!collapsed));
     if (collapsed) toggle.scrollIntoView({block: "nearest"});
   });
@@ -199,6 +201,12 @@ function renderRow(record, index) {
   const name = document.createElement("th");
   name.scope = "row";
   name.textContent = record.name;
+  if (isTournament) {
+    const traits = document.createElement("small");
+    traits.className = "traits";
+    traits.textContent = record.gender + " · " + record.hp;
+    name.append(traits);
+  }
   row.append(name);
 
   const mainCell = row.insertCell();
@@ -214,6 +222,14 @@ function renderRow(record, index) {
   const state = document.createElement("span");
   state.className = "state";
   state.textContent = record.status;
+  if (record.isLord) {
+    state.classList.add("lord");
+    if (record.lordOnly) {
+      const restriction = document.createElement("small");
+      restriction.textContent = "仅限主公使用";
+      state.append(restriction);
+    }
+  }
   if (record.color) {
     state.style.setProperty("--state-color", "#" + record.color);
     row.style.setProperty("--row-color", "#" + record.color);
@@ -331,9 +347,15 @@ fetch(source, {cache: "no-cache"}).then(response => {
   if (!response.ok) throw new Error("Unable to load roster");
   return response.json();
 }).then(data => {
+  if (isTournament) {
+    for (const record of data) {
+      record.status = record.isLord ? "常备主公" : "其他武将";
+    }
+  }
   records = data.map(record => ({...record, search: fold([
     record.code, record.name, record.faction, plainText(record.skills ?? []), plainText(record.note),
     ...(record.noteImageLabels ?? []),
+    ...(isTournament ? [record.status, record.lordOnly ? "仅限主公使用" : ""] : []),
   ].join(" "))}));
   setFilterChoices(faction, new Set(records.map(record => record.faction)));
   setFilterChoices(status, new Set(records.map(record => record.status)));

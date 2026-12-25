@@ -1,0 +1,24 @@
+.traits, .lord small {
+  display: block;
+  margin-top: .2rem;
+  font-size: .8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.state { background: none; color: var(--muted); }
+.state.lord {
+  background: var(--panel);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+.note strong { color: var(--accent); }
+@media (min-width: 52.01rem) {
+  thead th { white-space: nowrap; }
+  .text-edition .skills { width: 40%; }
+  .text-edition .note { width: 30%; }
+}
+@media (max-width: 52rem) {
+  .traits { display: inline; margin-left: .75rem; }
+  .text-edition .note:not(:empty)::before { content: "FAQ"; }
+}
