@@ -192,9 +192,11 @@ function renderTextNote(cell, record, index, skillNames) {
 
 function renderRow(record, index) {
   const row = document.createElement("tr");
-  const id = row.insertCell();
-  id.className = "code";
-  id.textContent = record.code;
+  if (!isTournament) {
+    const id = row.insertCell();
+    id.className = "code";
+    id.textContent = record.code;
+  }
   const side = row.insertCell();
   side.className = "faction";
   side.textContent = record.faction;
@@ -223,6 +225,7 @@ function renderRow(record, index) {
   state.className = "state";
   state.textContent = record.status;
   if (record.isLord) {
+    row.classList.add("lord-row");
     state.classList.add("lord");
     if (record.lordOnly) {
       const restriction = document.createElement("small");

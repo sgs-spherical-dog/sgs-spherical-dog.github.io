@@ -6,10 +6,11 @@
   color: var(--muted);
 }
 .state { background: none; color: var(--muted); }
+tbody tr.lord-row { background: #ffedb5; }
 .state.lord {
-  background: var(--panel);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: #f8d66e;
+  border-color: #a66b04;
+  color: #593700;
   font-weight: 650;
 }
 .note strong { color: var(--accent); }
