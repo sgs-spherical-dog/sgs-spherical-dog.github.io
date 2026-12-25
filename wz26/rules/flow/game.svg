@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1110" viewBox="0 0 800 1110" lang="zh-CN">
+<title>游戏流程</title>
+<style>text{font:17px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213935;text-anchor:middle}.label{font-weight:700;fill:#23594f;font-size:19px}.small{font-size:15px}</style>
+<rect width="100%" height="100%" fill="#fffefa"/>
+<text class="label" x="400" y="40">游戏准备阶段</text>
+<rect x="28" y="60" width="184" height="60" rx="12" stroke="#68847c" fill="#d9f2ef"/>
+<text class="" x="120" y="96">游戏开始前</text>
+<text class="" x="478" y="96">选择身份 → 主公选择并确认武将 → 其他角色选择武将</text>
+<defs><marker id="a48665f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48665f"/></marker></defs>
+<path d="M120 120v23" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="28" y="143" width="184" height="60" rx="12" stroke="#68847c" fill="#d9f2ef"/>
+<text class="" x="120" y="179">游戏开始时①</text>
+<text class="" x="478" y="179">其他角色确认武将 → 确认势力</text>
+<path d="M120 203v23" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="28" y="226" width="184" height="60" rx="12" stroke="#68847c" fill="#d9f2ef"/>
+<text class="" x="120" y="262">游戏开始时②</text>
+<text class="" x="478" y="262">分发起始手牌</text>
+<path d="M120 286 V305 H375 V324" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="275" y="324" width="200" height="60" rx="12" stroke="#68847c" fill="#ebe6f8"/>
+<text class="" x="375" y="360">回合开始后</text>
+<path d="M375 384 V401 H99 V421" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="22" y="421" width="154" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="99" y="457">准备阶段开始前</text>
+<path d="M176 451 H206" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="206" y="421" width="154" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="283" y="457">准备阶段开始时</text>
+<path d="M360 451 H390" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="390" y="421" width="154" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="467" y="457">准备阶段</text>
+<path d="M544 451 H574" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="574" y="421" width="154" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="651" y="457">准备阶段结束时</text>
+<path d="M651 481 v17 H99 v17" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="22" y="515" width="154" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="99" y="551">判定阶段开始前</text>
+<path d="M176 545 H206" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="206" y="515" width="154" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="283" y="551">判定阶段开始时</text>
+<path d="M360 545 H390" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="390" y="515" width="154" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="467" y="551">判定阶段</text>
+<path d="M544 545 H574" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="574" y="515" width="154" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="651" y="551">判定阶段结束时</text>
+<path d="M651 575 v17 H99 v17" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="22" y="609" width="154" height="60" rx="12" stroke="#68847c" fill="#fff2c2"/>
+<text class="" x="99" y="645">摸牌阶段开始前</text>
+<path d="M176 639 H206" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="206" y="609" width="154" height="60" rx="12" stroke="#68847c" fill="#fff2c2"/>
+<text class="" x="283" y="645">摸牌阶段开始时</text>
+<path d="M360 639 H390" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="390" y="609" width="154" height="60" rx="12" stroke="#68847c" fill="#fff2c2"/>
+<text class="" x="467" y="645">摸牌阶段</text>
+<path d="M544 639 H574" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="574" y="609" width="154" height="60" rx="12" stroke="#68847c" fill="#fff2c2"/>
+<text class="" x="651" y="645">摸牌阶段结束时</text>
+<path d="M651 669 v17 H99 v17" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="22" y="703" width="154" height="60" rx="12" stroke="#68847c" fill="#e7f2c8"/>
+<text class="" x="99" y="739">出牌阶段开始前</text>
+<path d="M176 733 H206" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="206" y="703" width="154" height="60" rx="12" stroke="#68847c" fill="#e7f2c8"/>
+<text class="" x="283" y="739">出牌阶段开始时</text>
+<path d="M360 733 H390" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="390" y="703" width="154" height="60" rx="12" stroke="#68847c" fill="#e7f2c8"/>
+<text class="" x="467" y="739">出牌阶段</text>
+<path d="M544 733 H574" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="574" y="703" width="154" height="60" rx="12" stroke="#68847c" fill="#e7f2c8"/>
+<text class="" x="651" y="739">出牌阶段结束时</text>
+<path d="M651 763 v17 H99 v17" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="22" y="797" width="154" height="60" rx="12" stroke="#68847c" fill="#d9f2e2"/>
+<text class="" x="99" y="833">弃牌阶段开始前</text>
+<path d="M176 827 H206" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="206" y="797" width="154" height="60" rx="12" stroke="#68847c" fill="#d9f2e2"/>
+<text class="" x="283" y="833">弃牌阶段开始时</text>
+<path d="M360 827 H390" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="390" y="797" width="154" height="60" rx="12" stroke="#68847c" fill="#d9f2e2"/>
+<text class="" x="467" y="833">弃牌阶段</text>
+<path d="M544 827 H574" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="574" y="797" width="154" height="60" rx="12" stroke="#68847c" fill="#d9f2e2"/>
+<text class="" x="651" y="833">弃牌阶段结束时</text>
+<path d="M651 857 v17 H99 v17" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="22" y="891" width="154" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="99" y="927">结束阶段开始前</text>
+<path d="M176 921 H206" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="206" y="891" width="154" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="283" y="927">结束阶段开始时</text>
+<path d="M360 921 H390" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="390" y="891" width="154" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="467" y="927">结束阶段</text>
+<path d="M544 921 H574" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="574" y="891" width="154" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="651" y="927">结束阶段结束时</text>
+<path d="M651 951 V967 H375 V986" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="275" y="986" width="200" height="60" rx="12" stroke="#68847c" fill="#ebe6f8"/>
+<text class="" x="375" y="1022">回合结束前</text>
+<path d="M475 1016 H766 V354 H475" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<text class="small" x="716" y="983">按行动</text>
+<text class="small" x="716" y="1005">顺序交替</text>
+<text class="label" x="375" y="1086">游戏结束</text>
+</svg>

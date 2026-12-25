@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" lang="zh-CN">
+<title>生命类事件</title>
+<style>text{font:17px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213935;text-anchor:middle}.label{font-weight:700;fill:#23594f;font-size:19px}.small{font-size:15px}</style>
+<rect width="100%" height="100%" fill="#fffefa"/>
+<text class="label" x="115" y="41">扣减体力事件</text>
+<rect x="21" y="62" width="138" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="90" y="87">伤害结算</text>
+<text class="" x="90" y="109">开始前</text>
+<defs><marker id="a48665f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48665f"/></marker></defs>
+<path d="M159 92 H191" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="191" y="62" width="138" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="260" y="98">造成伤害时</text>
+<path d="M329 92 H361" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="361" y="62" width="138" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="430" y="98">受到伤害时</text>
+<path d="M499 92 H531" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="531" y="62" width="138" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="600" y="98">扣减体力</text>
+<path d="M669 92 H701" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="701" y="62" width="138" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="770" y="98">造成伤害后</text>
+<path d="M839 92 H871" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="871" y="62" width="138" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="940" y="98">受到伤害后</text>
+<path d="M1009 92 H1041" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="1041" y="62" width="138" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="1110" y="98">伤害结算结束</text>
+<text class="label" x="445" y="194">减体力上限事件</text>
+<rect x="276" y="214" width="148" height="60" rx="12" stroke="#68847c" fill="#fff2c2"/>
+<text class="" x="350" y="250">减体力上限前</text>
+<path d="M424 244 H466" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="466" y="214" width="148" height="60" rx="12" stroke="#68847c" fill="#fff2c2"/>
+<text class="" x="540" y="250">减体力上限后</text>
+<defs><marker id="aaf6248" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#af6248"/></marker></defs>
+<path d="M260 122 V211 H350 V214" stroke="#af6248" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aaf6248)"/>
+<rect x="21" y="326" width="138" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="90" y="362">失去体力前</text>
+<path d="M159 356 H191" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="191" y="326" width="138" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="260" y="362">失去体力</text>
+<path d="M329 356 H361" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="361" y="326" width="138" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="430" y="362">失去体力后</text>
+<path d="M90 122 V326" stroke="#af6248" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aaf6248)"/>
+<text class="label" x="177" y="466">回复体力事件</text>
+<rect x="21" y="488" width="138" height="60" rx="12" stroke="#68847c" fill="#d9f2e2"/>
+<text class="" x="90" y="524">回复体力前</text>
+<path d="M159 518 H191" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="191" y="488" width="138" height="60" rx="12" stroke="#68847c" fill="#d9f2e2"/>
+<text class="" x="260" y="524">回复体力后</text>
+<defs><marker id="aad4534" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ad4534"/></marker></defs>
+<path d="M1110 122 V404 H335" stroke="#ad4534" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aad4534)"/>
+<path d="M335 356 V404 H90 V488" stroke="#ad4534" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aad4534)"/>
+<text class="label" x="187" y="604">濒死事件</text>
+<rect x="21" y="625" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="90" y="650">进入濒死</text>
+<text class="" x="90" y="672">状态时</text>
+<path d="M159 655 H191" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="191" y="625" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="260" y="650">进入濒死</text>
+<text class="" x="260" y="672">状态后</text>
+<path d="M329 655 H361" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="361" y="625" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="430" y="650">处于濒死</text>
+<text class="" x="430" y="672">状态时</text>
+<path d="M499 655 H531" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="531" y="625" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="600" y="650">濒死结算</text>
+<text class="" x="600" y="672">结束时</text>
+<defs><marker id="a596874" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#596874"/></marker></defs>
+<path d="M685 92 V564 H90 V625" stroke="#596874" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a596874)"/>
+<path d="M346 356 V564" stroke="#596874" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a596874)"/>
+<rect x="961" y="559" width="148" height="60" rx="12" stroke="#68847c" fill="#d9f2e2"/>
+<text class="" x="1035" y="595">救回</text>
+<rect x="961" y="686" width="148" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="1035" y="722">未救回</text>
+<defs><marker id="aa04380" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a04380"/></marker></defs>
+<path d="M260 548 V552 H1035 V559" stroke="#a04380" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aa04380)"/>
+<defs><marker id="a47534e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47534e"/></marker></defs>
+<path d="M669 655 H879 V589 H961" stroke="#47534e" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a47534e)"/>
+<path d="M669 655 H879 V716 H961" stroke="#47534e" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a47534e)"/>
+<text class="label" x="191" y="785">死亡事件</text>
+<rect x="21" y="800" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="90" y="836">确认身份前</text>
+<path d="M159 830 H191" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="191" y="800" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="260" y="836">阵（死）亡时</text>
+<path d="M329 830 H361" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="361" y="800" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="430" y="836">离场前</text>
+<path d="M499 830 H531" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="531" y="800" width="138" height="60" rx="12" stroke="#68847c" fill="#e8ebee"/>
+<text class="" x="600" y="836">阵（死）亡后</text>
+<defs><marker id="a3d5a9d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3d5a9d"/></marker></defs>
+<path d="M614 244 H741 V758 H90 V800" stroke="#3d5a9d" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a3d5a9d)"/>
+<path d="M1035 746 V758 H741" stroke="#3d5a9d" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a3d5a9d)"/>
+<text class="label" x="967" y="801">加体力上限事件</text>
+<rect x="801" y="813" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="875" y="849">加体力上限前</text>
+<path d="M949 843 H987" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="987" y="813" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="1061" y="849">加体力上限后</text>
+</svg>

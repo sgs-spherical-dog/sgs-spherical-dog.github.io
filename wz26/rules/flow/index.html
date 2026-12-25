@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>三国杀事件流程图（推荐阅读） · 26王战 · sgs · 茆檐</title>
+    <link rel="stylesheet" href="../../../assets/site.css?v=7">
+    <link rel="stylesheet" href="../../../rules/article.css?v=2">
+    <link rel="stylesheet" href="../rules.css">
+    <link rel="stylesheet" href="flow.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="site">
+      <header class="masthead">
+        <a class="brand" href="../../../">茆檐</a>
+        <nav aria-label="主导航">
+          <a href="../../../">主页</a>
+          <a href="../../../text/">将池-文字版</a>
+          <a href="../../../cards/">将池-制图版</a>
+          <a href="../../">26王战</a>
+        </nav>
+      </header>
+      <main id="main" class="rules-article">
+        <a href="../../#rules">26王战 · 规则</a>
+        <article class="rule-prose" aria-labelledby="article-title">
+          <h1 id="article-title">三国杀事件流程图（推荐阅读）</h1>
+<nav class="jump" aria-label="图内导航"><a href="#game">游戏流程</a><a href="#action">操作类事件</a><a href="#life">生命类事件</a></nav>
+<p class="hint">点击放大，左右滑动查看全图。实线表示先后顺序，虚线表示可能关联的其他流程。</p>
+<h2 id="game">游戏流程</h2>
+<figure><a href="game.svg" aria-label="放大查看游戏准备、回合内六个阶段与行动顺序"><img src="game.svg" alt="游戏准备、回合内六个阶段与行动顺序"></a></figure>
+<p><strong>准备阶段</strong>　获得行动回合的选手可进行准备和声明。</p>
+<p><strong>判定阶段</strong>　有多张延时锦囊时，后放置的先判定，即“后到先判”。</p>
+<p><strong>摸牌阶段</strong>　从牌堆顶摸两张牌。将这两张牌置入自己的手牌后，视为摸牌阶段结束。</p>
+<p><strong>出牌阶段</strong>　可以使用任意张牌。出牌或发动技能时，须正确声明牌名或技能名。除发动武器和武将技能外，每个出牌阶段只能使用一张【杀】。</p>
+<p><strong>弃牌阶段</strong>　若手牌数大于当前体力值，须将手牌弃至与当前体力值相等。</p>
+<p><strong>结束阶段</strong>　选手声明回合结束，由裁判报出武将当前体力值和手牌数。</p>
+<h2 id="action">操作类事件</h2>
+<figure><a href="action.svg" aria-label="放大查看使用牌、打出牌、重铸、拼点、判定及武将牌状态事件"><img src="action.svg" alt="使用牌、打出牌、重铸、拼点、判定及武将牌状态事件"></a></figure>
+<h2 id="move">游戏牌状态与移动</h2>
+<figure><a href="move.svg" aria-label="放大查看游戏牌状态改变与移动结算"><img src="move.svg" alt="游戏牌状态改变与移动结算"></a></figure>
+<p><strong>视为</strong>　信息为 A 的事物视为信息为 B 的事物时，该项信息以 B 为准。例如，角色视为装备着防具牌时，拥有该防具牌的防具技能，但装备区里没有这张防具牌。</p>
+<p><strong>移动</strong>　包括摸牌、弃牌、获得、交给、交换、放置、使用、打出、重铸、连横、拼点等。一个人的手牌不能移动到自己的手牌区。</p>
+<h2 id="life">生命类事件</h2>
+<figure><a href="life.svg" aria-label="放大查看伤害、失去体力、回复、濒死、死亡和体力上限变化"><img src="life.svg" alt="伤害、失去体力、回复、濒死、死亡和体力上限变化"></a></figure>
+<h3>濒死与求桃</h3>
+<p>角色体力扣至 0 或更少时，选手须将武将牌横置，盖住体力牌，表示该角色处于濒死状态。裁判从当前回合行动角色开始，按逆时针顺序询问是否有人使用【桃】。</p>
+<p>每使用一张【桃】，该角色回复 1 点体力。体力回复至 1 或以上时，求桃结束。若无人使用【桃】救回该角色，裁判宣布其阵亡，弃掉其手牌区、装备区、判定区及武将牌上的牌等。</p>
+<p>每次濒死只求一轮【桃】。若要用多张【桃】才能救回，选手需在本次求桃结算中依次使用多张【桃】。以上流程未考虑濒死阶段有技能可以发动的情况。</p>
+        </article>
+        <p class="source">据 2026 三国杀王者之战<a href="https://docs.qq.com/pdf/DWFRrZkp4akFPVkpo">《三国杀事件流程图》</a>识读重绘，说明文字经整理。</p>
+        <nav class="chapters" aria-label="规则翻页">
+          <span></span>
+          <a href="../../#rules">规则目录</a>
+          <a rel="next" href="../symbols/">下一篇</a>
+        </nav>
+      </main>
+      <dialog aria-label="流程图放大查看">
+        <form method="dialog"><button type="button" data-step="-25">缩小</button><output></output><button type="button" data-step="25">放大</button><button>关闭</button></form>
+        <div class="viewer" tabindex="0"><img alt=""></div>
+      </dialog>
+      <script src="flow.js"></script>
+      <footer class="footer"><a href="https://github.com/sgs-spherical-dog/sgs-spherical-dog.github.io">GitHub</a></footer>
+    </div>
+  </body>
+</html>

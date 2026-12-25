@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1170" viewBox="0 0 960 1170" lang="zh-CN">
+<title>操作类事件</title>
+<style>text{font:17px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213935;text-anchor:middle}.label{font-weight:700;fill:#23594f;font-size:19px}.small{font-size:15px}</style>
+<rect width="100%" height="100%" fill="#fffefa"/>
+<text class="label" x="100" y="40">使用牌事件</text>
+<rect x="26" y="64" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="100" y="100">需要使用牌时</text>
+<defs><marker id="a48665f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48665f"/></marker></defs>
+<path d="M174 94 H216" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="216" y="64" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="290" y="100">声明使用牌时</text>
+<path d="M364 94 H406" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="406" y="64" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="480" y="100">声明使用牌后</text>
+<path d="M554 94 H596" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="596" y="64" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="670" y="100">选择目标后</text>
+<path d="M744 94 H786" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="786" y="64" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="860" y="100">牌被使用时</text>
+<path d="M860 124v20 H100 v20" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="26" y="164" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="100" y="200">指定目标时</text>
+<path d="M174 194 H216" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="216" y="164" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="290" y="200">成为目标时</text>
+<path d="M364 194 H406" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="406" y="164" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="480" y="200">指定目标后</text>
+<path d="M554 194 H596" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="596" y="164" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="670" y="200">成为目标后</text>
+<path d="M744 194 H786" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="786" y="164" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="860" y="189">使用结算准备</text>
+<text class="" x="860" y="211">工作结束时</text>
+<path d="M860 224v20 H100 v20" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="26" y="264" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="100" y="289">对当前目标使</text>
+<text class="" x="100" y="311">用结算开始时</text>
+<path d="M174 294 H216" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="216" y="264" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="290" y="289">对当前目标</text>
+<text class="" x="290" y="311">生效前</text>
+<path d="M364 294 H406" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="406" y="264" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="480" y="289">对当前目标</text>
+<text class="" x="480" y="311">生效时</text>
+<path d="M554 294 H596" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="596" y="264" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="670" y="289">对当前目标</text>
+<text class="" x="670" y="311">生效后</text>
+<path d="M744 294 H786" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="786" y="264" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="860" y="289">执行此牌的</text>
+<text class="" x="860" y="311">效果</text>
+<text class="label" x="480" y="384">打出牌事件</text>
+<rect x="121" y="400" width="148" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="195" y="436">需要打出牌时</text>
+<path d="M269 430 H311" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="311" y="400" width="148" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="385" y="436">声明打出牌时</text>
+<path d="M459 430 H501" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="501" y="400" width="148" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="575" y="436">牌被打出时</text>
+<path d="M649 430 H691" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="691" y="400" width="148" height="60" rx="12" stroke="#68847c" fill="#fbe6d0"/>
+<text class="" x="765" y="436">打出结算结束后</text>
+<text class="label" x="480" y="516">重铸牌事件</text>
+<rect x="216" y="532" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="290" y="568">声明重铸牌时</text>
+<path d="M364 562 H596" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="596" y="532" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="670" y="568">重铸结算结束后</text>
+<text class="small" x="480" y="548">获得牌</text>
+<text class="label" x="480" y="648">拼点事件</text>
+<rect x="121" y="664" width="148" height="60" rx="12" stroke="#68847c" fill="#d9f2ef"/>
+<text class="" x="195" y="700">选择拼点目标后</text>
+<path d="M269 694 H311" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="311" y="664" width="148" height="60" rx="12" stroke="#68847c" fill="#d9f2ef"/>
+<text class="" x="385" y="700">进行拼点时</text>
+<path d="M459 694 H501" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="501" y="664" width="148" height="60" rx="12" stroke="#68847c" fill="#d9f2ef"/>
+<text class="" x="575" y="700">拼点结果确定后</text>
+<path d="M649 694 H691" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="691" y="664" width="148" height="60" rx="12" stroke="#68847c" fill="#d9f2ef"/>
+<text class="" x="765" y="700">拼点结算结束后</text>
+<text class="label" x="480" y="765">判定事件</text>
+<rect x="26" y="800" width="148" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="100" y="836">判定时</text>
+<path d="M174 830 H216" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="216" y="800" width="148" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="290" y="836">成为判定牌后</text>
+<rect x="406" y="800" width="148" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="480" y="836">判定结果确定前</text>
+<path d="M554 830 H596" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="596" y="800" width="148" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="670" y="836">判定结果确定后</text>
+<path d="M744 830 H786" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="786" y="800" width="148" height="60" rx="12" stroke="#68847c" fill="#dcebf9"/>
+<text class="" x="860" y="836">判定结算结束后</text>
+<path d="M480 800 V783 H290 V800" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<path d="M290 860 V881 H480 V860" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<text class="label" x="480" y="936">状态事件（武将牌）</text>
+<rect x="121" y="952" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="195" y="988">翻面（叠置）</text>
+<path d="M269 982 H311" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="311" y="952" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="385" y="988">翻面（重置）</text>
+<rect x="501" y="952" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="575" y="988">横置</text>
+<path d="M649 982 H691" stroke="#48665f" fill="none" stroke-width="2"  marker-end="url(#a48665f)"/>
+<rect x="691" y="952" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="765" y="988">重置</text>
+<rect x="216" y="1050" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="290" y="1086">移除</text>
+<rect x="406" y="1050" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="480" y="1086">明置</text>
+<rect x="596" y="1050" width="148" height="60" rx="12" stroke="#68847c" fill="#fae0df"/>
+<text class="" x="670" y="1086">登场</text>
+</svg>
