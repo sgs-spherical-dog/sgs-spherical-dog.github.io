@@ -16,7 +16,7 @@ for (const link of document.querySelectorAll('figure a')) {
     event.preventDefault();
     picture.alt = link.querySelector('img').alt;
     picture.onload = () => {
-      resize(150);
+      resize(window.innerWidth < 720 ? 110 : 150);
       modal.showModal();
       viewer.scrollTo(0, 0);
     };
