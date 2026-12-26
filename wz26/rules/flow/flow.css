@@ -7,9 +7,6 @@
 .rule-prose figure { margin: .5rem auto; width: fit-content; max-width: 100%; }
 @media (max-width: 720px) {
   .rules-article h1 { font-size: 1.55rem; text-wrap: balance; }
-  .rule-prose figure a { overflow-x: auto; }
-  .rule-prose figure img { max-width: none; }
-  .rule-prose figure img[src^="game.svg"] { width: 704px; }
 }
 dialog { width: 96vw; max-width: none; padding: 0; border: 0; border-radius: .7rem; background: var(--paper); }
 dialog::backdrop { background: #14221cca; }
