@@ -1,20 +1,20 @@
-// 每篇文章的两项评级独立设置。null 表示待评级，整数 1–3 表示星数。
+// 每篇文章的两项评级独立设置。null 表示待评级，正整数 表示星数。
 const ratings = {
-  official:       { threshold: null, priority: null },
-  preface:        { threshold: null, priority: null },
-  derived:        { threshold: null, priority: null },
-  'losing-cards': { threshold: null, priority: null },
+  official:       { threshold: 3, priority: 1 },
+  preface:        { threshold: 1, priority: 3 },
+  derived:        { threshold: 1, priority: 3 },
+  'losing-cards': { threshold: 2, priority: 2 },
 };
 
 function badge(label, score) {
   const item = document.createElement('span');
   item.className = 'rule-badge';
   const value = document.createElement('span');
-  if (Number.isInteger(score) && score >= 1 && score <= 3) {
+  if (Number.isInteger(score) && score >= 1) {
     value.className = 'stars';
-    value.textContent = '★'.repeat(score) + '☆'.repeat(3 - score);
+    value.textContent = '★'.repeat(score);
     value.setAttribute('role', 'img');
-    value.setAttribute('aria-label', score + ' 星，满星 3 星');
+    value.setAttribute('aria-label', score + ' 星');
   } else {
     value.textContent = '待评级';
   }
