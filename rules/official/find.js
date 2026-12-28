@@ -13,8 +13,27 @@
     blocks.push({el, text, section: path.filter(Boolean).slice(-2).join(' › ')});
   }
 
-  function jump({block, offset, length}) {
-    modal.close();
+  const nav = get('match-nav');
+  let current = 0;
+  function dismiss() {
+    nav.hidden = true;
+    CSS.highlights?.delete('found');
+    selected?.classList.remove('focus-hit');
+  }
+  get('end-find').onclick = dismiss;
+  get('before-hit').onclick = () => jump(current - 1);
+  get('after-hit').onclick = () => jump(current + 1);
+
+  function jump(index) {
+    if (!matches.length) return;
+    current = (index + matches.length) % matches.length;
+    const {block, offset, length} = matches[current];
+    if (modal.open) modal.close();
+    nav.hidden = false;
+    get('position').textContent = (current + 1) + ' / ' + matches.length;
+    get('before-hit').disabled = get('after-hit').disabled = matches.length === 1;
+    const page = current - current % size;
+    if (start !== page) { start = page; render(); }
     selected?.classList.remove('focus-hit');
     selected = block.el;
     const walker = document.createTreeWalker(selected, NodeFilter.SHOW_TEXT);
@@ -42,8 +61,8 @@
       : field.value.trim() ? '没有找到匹配内容' : '输入关键词查看命中上下文';
     prev.hidden = !start;
     next.hidden = end === matches.length;
-    for (const match of matches.slice(start, end)) {
-      const {block, offset, length} = match;
+    for (let index = start; index < end; index++) {
+      const {block, offset, length} = matches[index];
       const text = block.text, after = offset + length;
       const button = document.createElement('button');
       const title = document.createElement('small');
@@ -52,13 +71,14 @@
       mark.textContent = text.slice(offset, after);
       button.append(title, (offset > 32 ? '…' : '') + text.slice(Math.max(0,offset-32),offset),
         mark, text.slice(after,after+48) + (text.length > after+48 ? '…' : ''));
-      button.onclick = () => jump(match);
+      button.onclick = () => jump(index);
       list.append(button);
     }
     list.scrollTop = 0;
   }
 
   field.oninput = () => {
+    dismiss();
     const q = field.value.trim().toLowerCase();
     matches = [];
     start = 0;
@@ -70,7 +90,7 @@
     render();
   };
   field.onkeydown = e => {
-    if (e.key === 'Enter' && !e.isComposing && matches.length) jump(matches[start]);
+    if (e.key === 'Enter' && !e.isComposing && matches.length) jump(start);
   };
   prev.onclick = () => { start -= size; render(); };
   next.onclick = () => { start += size; render(); };

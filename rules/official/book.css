@@ -54,3 +54,21 @@ body:has(#finder[open]) {overflow:hidden}
 #hits small {display:block;color:var(--accent)}
 mark,::highlight(found) {background:#ffda77;color:#352408}
 .focus-hit {outline:2px solid #be8426;outline-offset:-2px}
+#match-nav:not([hidden]) {
+  display:flex;align-items:center;gap:.45rem;position:fixed;z-index:3;
+  left:50%;transform:translateX(-50%);bottom:calc(.75rem + env(safe-area-inset-bottom));
+  background:white;border:1px solid var(--line);border-radius:.8rem;
+  padding:.4rem;box-shadow:0 3px 18px #14221c33;white-space:nowrap;
+}
+#match-nav button {
+  cursor:pointer;font:inherit;color:white;background:var(--accent);
+  border:none;border-radius:.45rem;padding:.5rem .7rem;min-height:42px;
+}
+#match-nav button:disabled {opacity:.5;cursor:default}
+#match-nav output {font-size:.9rem;font-variant-numeric:tabular-nums}
+#match-nav #end-find {color:var(--accent);background:var(--paper);font-size:1.3rem;line-height:1;min-width:40px}
+body:has(#match-nav:not([hidden])) {padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+@media(max-width:380px){
+  #match-nav:not([hidden]) {gap:.25rem;font-size:.88rem}
+  #match-nav output {font-size:.8rem}
+}

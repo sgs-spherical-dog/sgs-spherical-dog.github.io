@@ -6,7 +6,7 @@
     <meta name="description" content="凌天翼《三国杀官方规则集 V2.2》，桌游 / OL 通用。">
     <title>官方规则集 · 规则详解 · sgs · 茆檐</title>
     <link rel="stylesheet" href="../../assets/site.css?v=7">
-    <link rel="stylesheet" href="book.css?v=3">
+    <link rel="stylesheet" href="book.css?v=4">
     <script type="module" src="../../assets/glossary.mjs?v=2"></script>
     <link rel="stylesheet" href="../ratings.css">
     <script type="module" src="../ratings.js?v=2"></script>
@@ -5383,4 +5383,10 @@
 <div class="bar"><output id="total"></output><button id="prev" hidden>上一页</button><button id="next" hidden>下一页</button></div>
 <div id="hits"></div>
 </dialog>
-<script src="find.js"></script></body></html>
+<nav id="match-nav" hidden aria-label="搜索结果导航" data-glossary-ignore>
+<button id="before-hit">上一处</button>
+<output id="position" aria-live="polite"></output>
+<button id="after-hit">下一处</button>
+<button id="end-find" aria-label="关闭搜索导航">×</button>
+</nav>
+<script src="find.js?v=2"></script></body></html>
