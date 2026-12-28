@@ -1,0 +1,27 @@
+.rule-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .6rem;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+#rules .rule-ratings { margin-inline-start: auto; }
+article .rule-ratings { margin-block: -.35rem 1.2rem; }
+.rule-badge {
+  display: inline-flex;
+  gap: .45em;
+  padding: .22rem .6rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  white-space: nowrap;
+}
+.rule-badge > span { color: var(--accent); font-weight: 600; }
+.rule-badge .stars { color: #955b0b; letter-spacing: .05em; }
+@media (max-width: 650px) {
+  #rules .rule-ratings { margin-inline-start: 0; flex-basis: 100%; }
+  .rule-ratings { font-size: .78rem; gap: .35rem; }
+  .rule-badge { padding: .18rem .42rem; }
+}
