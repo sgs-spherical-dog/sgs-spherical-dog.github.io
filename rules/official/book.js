@@ -7,6 +7,7 @@ function menu(open) {
   toggle.setAttribute('aria-expanded', String(open));
   if (open) search.focus({preventScroll:true});
 }
+search.disabled = false;
 toggle.onclick = () => menu(toggle.getAttribute('aria-expanded') !== 'true');
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') menu(false);
