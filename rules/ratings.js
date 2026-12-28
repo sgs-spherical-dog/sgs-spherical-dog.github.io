@@ -1,6 +1,6 @@
 // 每篇文章的两项评级独立设置。null 表示待评级，正整数 表示星数。
 const ratings = {
-  official:       { threshold: 3, priority: 1 },
+  official:       { threshold: 2, priority: 2 },
   preface:        { threshold: 1, priority: 3 },
   derived:        { threshold: 1, priority: 3 },
   'losing-cards': { threshold: 2, priority: 2 },
