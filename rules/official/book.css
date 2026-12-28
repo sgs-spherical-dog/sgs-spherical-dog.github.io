@@ -34,3 +34,23 @@ th {background:var(--panel)}
 }
 @font-face {font-family:"Alimama DaoLiTi";src:url("../../assets/fonts/AlimamaDaoLiTi.woff2") format("woff2");font-display:swap}
 .skill {font-family:"Alimama DaoLiTi","LiSu","STLiti","隶书",serif}
+#full,#finder button {cursor:pointer;font:inherit;padding:.45rem .7rem;border-radius:.4rem;border:1px solid var(--line);color:var(--accent);background:var(--panel)}
+#full {width:100%;margin-bottom:.5rem;background:var(--accent);color:white}
+#directory {max-height:calc(100dvh - 6rem)}
+@media(max-width:850px){
+  aside {display:flex;gap:.5rem}
+  #full {margin:0}
+  #directory {max-height:70dvh}
+}
+#finder {width:min(42rem,94vw);border:0;border-radius:.75rem;padding:1rem;background:var(--paper);color:var(--ink)}
+#finder[open] {display:flex;flex-direction:column;max-height:85dvh;gap:.6rem}
+#finder::backdrop {background:#15291eb3}
+body:has(#finder[open]) {overflow:hidden}
+.bar {display:flex;align-items:center;gap:.4rem;font-size:.9rem}
+.bar :first-child {margin-right:auto}
+#hits {overflow:auto;overscroll-behavior:contain}
+#hits button {display:block;text-align:left;background:white;width:100%;margin-bottom:.4rem;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+#hits button:hover {border-color:var(--accent)}
+#hits small {display:block;color:var(--accent)}
+mark,::highlight(found) {background:#ffda77;color:#352408}
+.focus-hit {outline:2px solid #be8426;outline-offset:-2px}
