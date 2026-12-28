@@ -1,0 +1,36 @@
+.site {width:min(78rem,92%)}
+main {display:grid;grid-template-columns:17rem minmax(0,1fr);gap:clamp(2rem,5vw,5rem);padding:2rem 0;align-items:start}
+aside {position:sticky;top:1rem;z-index:2;background:var(--paper)}
+#directory {display:flex;flex-direction:column;gap:.75rem;max-height:calc(100dvh - 3rem);padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:#fff}
+#links {overflow:auto;overscroll-behavior:contain;font-size:.92rem}
+#links a {display:block;padding:.32rem .25rem;color:var(--ink);text-decoration:none;border-radius:.25rem}
+#links summary a {display:inline}
+#links summary {cursor:pointer;padding:.32rem 0;color:var(--accent);font-weight:650}
+#links a:hover,#links [aria-current] {background:var(--panel);color:var(--accent)}
+details {padding-left:.85rem;border-left:1px solid var(--line)}
+summary {margin-left:-.8rem}
+#links [hidden],#toggle {display:none}
+input,#toggle {font:inherit;font-size:1rem;border:1px solid var(--line);background:var(--paper);padding:.55rem;border-radius:.4rem;color:var(--accent);width:100%}
+article {min-width:0;line-height:1.9;overflow-wrap:anywhere}
+article :is(h1,h2,h3,h4,h5) {color:var(--accent);line-height:1.45;margin:1.6em 0 .7em}
+article h1 {font-size:clamp(1.7rem,4vw,2.5rem);margin-top:.45em}
+article h2 {font-size:1.65rem;border-top:2px solid var(--accent);padding-top:1rem}
+article h3 {font-size:1.35rem}
+article h4,article h5 {font-size:1.18rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+article [id],article {scroll-margin-top:1rem}
+blockquote {margin:.85rem 0;padding:.75rem 1rem;background:#edf2eb;border-left:3px solid #729584;font-size:.95rem}
+blockquote p {margin:.3rem 0}
+.scroll {overflow:auto}
+table {border-collapse:collapse;width:100%;font-size:.94rem;background:white}
+td,th {padding:.35rem .6rem;border:1px solid var(--line);min-width:5rem;word-break:normal}
+th {background:var(--panel)}
+@media(max-width:850px){
+ main {display:block;padding-top:.5rem}
+ aside {top:0;padding:.45rem 0;margin-bottom:1rem}
+ #toggle {display:block;background:var(--panel);font-weight:650}
+ #directory {position:absolute;top:100%;width:100%;max-height:70dvh;box-shadow:0 1rem 2rem #14221c22}
+ #toggle[aria-expanded=false]+nav {display:none}
+ article [id],article {scroll-margin-top:4.5rem}
+}
+@font-face {font-family:"Alimama DaoLiTi";src:url("../../assets/fonts/AlimamaDaoLiTi.woff2") format("woff2");font-display:swap}
+.skill {font-family:"Alimama DaoLiTi","LiSu","STLiti","隶书",serif}
